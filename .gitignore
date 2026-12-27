@@ -1,0 +1,12 @@
+bin/
+obj/
+publish/
+rhythm/build/
+rhythm/dist/
+rhythm/*.spec
+.venv/
+__pycache__/
+*.log
+*.old
+*.user
+.vs/

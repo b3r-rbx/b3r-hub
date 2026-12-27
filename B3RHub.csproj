@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Raise this and push to main: GitHub builds and publishes the release, and the app offers it. -->
+    <Version>0.4.0</Version>
+    <Product>b3r Hub</Product>
+    <AssemblyTitle>b3r Hub</AssemblyTitle>
+    <Company>b3r-rbx</Company>
+    <Copyright>Copyright (c) 2026 b3r-rbx</Copyright>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyName>B3RHub</AssemblyName>
+    <RootNamespace>B3RHub</RootNamespace>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- WPF0001: the dark theme is still marked as a preview. CS8600, CS8602, CS8604, CS0649: code
+         that was recovered from a build, where the compiler can't see what is never null. -->
+    <NoWarn>$(NoWarn);WPF0001;CS8600;CS8602;CS8604;CS0649</NoWarn>
+  </PropertyGroup>
+
+  <!-- One .exe that needs nothing installed, without the folders of the computer it was built on. -->
+  <PropertyGroup>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/b3r-hub</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="tests/**" />
+    <ApplicationDefinition Remove="@(ApplicationDefinition)" />
+    <Page Remove="App/App.xaml" />
+    <ApplicationDefinition Include="App/App.xaml" />
+    <EmbeddedResource Include="BladeConfig.json" LogicalName="BladeConfig.json" />
+    <EmbeddedResource Include="rhythm/dist/RhythmEngine.exe" LogicalName="RhythmEngine.exe" Condition="Exists('rhythm/dist/RhythmEngine.exe')" />
+  </ItemGroup>
+
+</Project>

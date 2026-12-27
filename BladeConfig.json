@@ -1,0 +1,72 @@
+{
+  "parry_key": "F",
+  "only_when_roblox_focused": true,
+  "hotkeys": {
+    "curve": "XBUTTON2",
+    "fast_curve": "LMB",
+    "clash_hold": "XBUTTON1",
+    "pause_toggle": "MBUTTON"
+  },
+  "curve": {
+    "send_parry": true,
+    "use_rmb_camera": true,
+    "rmb_lock_delay_ms_min": 10,
+    "rmb_lock_delay_ms_max": 15,
+    "rmb_release_delay_ms_min": 5,
+    "rmb_release_delay_ms_max": 9,
+    "no_repeat": true,
+    "angle_variation_pct": 0.16,
+    "pre_flick_steps_min": 6,
+    "pre_flick_steps_max": 9,
+    "pre_flick_duration_ms_min": 18,
+    "pre_flick_duration_ms_max": 28,
+    "delay_before_parry_ms_min": 6,
+    "delay_before_parry_ms_max": 12,
+    "parry_hold_ms_min": 10,
+    "parry_hold_ms_max": 16,
+    "delay_before_snapback_ms_min": 14,
+    "delay_before_snapback_ms_max": 24,
+    "snapback_y_scale": 1.0,
+    "jitter_px": 2,
+    "presets": [
+      { "name": "sky_left",   "weight": 28, "dx": -480, "dy": -220 },
+      { "name": "sky_right",  "weight": 28, "dx":  480, "dy": -220 },
+      { "name": "high_sky",   "weight": 12, "dx":    0, "dy": -280 },
+      { "name": "back_left",  "weight": 16, "dx": -760, "dy": -100 },
+      { "name": "back_right", "weight": 16, "dx":  760, "dy": -100 }
+    ]
+  },
+  "fast_curve": {
+    "send_parry": false,
+    "use_rmb_camera": true,
+    "rmb_lock_delay_ms_min": 8,
+    "rmb_lock_delay_ms_max": 12,
+    "rmb_release_delay_ms_min": 4,
+    "rmb_release_delay_ms_max": 8,
+    "no_repeat": true,
+    "angle_variation_pct": 0.18,
+    "pre_flick_steps_min": 3,
+    "pre_flick_steps_max": 4,
+    "pre_flick_duration_ms_min": 8,
+    "pre_flick_duration_ms_max": 13,
+    "delay_before_parry_ms_min": 4,
+    "delay_before_parry_ms_max": 8,
+    "parry_hold_ms_min": 10,
+    "parry_hold_ms_max": 15,
+    "delay_before_snapback_ms_min": 14,
+    "delay_before_snapback_ms_max": 22,
+    "snapback_y_scale": 1.0,
+    "jitter_px": 1,
+    "presets": [
+      { "name": "fast_left",  "weight": 35, "dx": -115, "dy":  20 },
+      { "name": "fast_right", "weight": 35, "dx":  115, "dy":  20 },
+      { "name": "fast_low",   "weight": 30, "dx":    0, "dy":  95 }
+    ]
+  },
+  "clash": {
+    "interval_min_ms": 45,
+    "interval_max_ms": 75,
+    "hold_min_ms": 10,
+    "hold_max_ms": 18
+  }
+}

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="B3RHub.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="b3r Hub" Width="900" Height="820" MinWidth="760" MinHeight="640" WindowStartupLocation="CenterScreen">
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="270" />
+    </Grid.ColumnDefinitions>
+    <DockPanel Grid.ColumnSpan="2" Margin="0,0,0,12">
+      <Button Name="FolderButton" DockPanel.Dock="Right" Content="Choose folder…" Margin="8,0,0,0" Click="ChooseFolder_Click" />
+      <Button DockPanel.Dock="Right" Content="Refresh" Margin="8,0,0,0" Click="Refresh_Click" />
+      <CheckBox Name="FavoritesOnly" DockPanel.Dock="Right" Content="Favorites" Margin="12,0,0,0" VerticalAlignment="Center" Click="Filter_Changed" />
+      <TextBlock Text="Search" VerticalAlignment="Center" Margin="0,0,8,0" />
+      <TextBox Name="SearchBox" AutomationProperties.Name="Search songs" TextChanged="Filter_Changed" />
+    </DockPanel>
+    <ListBox Name="SongList" Grid.Row="1" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="SongList_SelectionChanged" MouseDoubleClick="SongList_MouseDoubleClick">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Focusable="False" Padding="8,2" Margin="8,0,0,0" ToolTip="Favorite" Content="{Binding Star}" Click="Star_Click" />
+            <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Title}" ToolTip="{Binding Path}" />
+          </DockPanel>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ListBox>
+    <ScrollViewer Grid.Row="1" Grid.Column="1" Margin="16,0,0,0" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <TextBlock Text="Piano" FontWeight="SemiBold" Margin="0,0,0,4" />
+        <CheckBox Name="Use88" Content="88 keys (uses Ctrl)" ToolTip="Only for pianos that support Ctrl for the lowest and highest notes" Click="Arrangement_Changed" />
+        <CheckBox Name="FoldNotes" Content="Move notes that don't fit" ToolTip="Plays them in the nearest octave that fits. Off: they are skipped" Click="Arrangement_Changed" />
+        <CheckBox Name="UsePedal" Content="Sustain pedal (Space)" Click="Arrangement_Changed" />
+        <CheckBox Name="SkipDrums" Content="Skip drums" Click="SkipDrums_Click" />
+        <TextBlock Text="Transpose" FontWeight="SemiBold" Margin="0,16,0,4" />
+        <StackPanel Orientation="Horizontal">
+          <Button Content="−" Width="36" AutomationProperties.Name="Transpose down" Click="TransposeDown_Click" />
+          <TextBlock Name="TransposeText" Text="0" Width="40" TextAlignment="Center" VerticalAlignment="Center" />
+          <Button Content="+" Width="36" AutomationProperties.Name="Transpose up" Click="TransposeUp_Click" />
+          <Button Content="Best fit" Margin="8,0,0,0" ToolTip="Smallest shift that fits the most notes" Click="BestFit_Click" />
+        </StackPanel>
+        <TextBlock Name="RangeText" TextWrapping="Wrap" Opacity="0.75" Margin="0,6,0,0" />
+        <TextBlock Text="Playback" FontWeight="SemiBold" Margin="0,16,0,4" />
+        <CheckBox Name="AutoNext" Content="Play the next song" Click="Option_Changed" />
+        <CheckBox Name="Shuffle" Content="Shuffle" Click="Option_Changed" />
+        <CheckBox Name="RobloxOnly" Content="Only play into Roblox" ToolTip="Pauses when you switch to another window" Click="Option_Changed" />
+        <CheckBox Name="Overlay" Content="Show overlay (F6)" Click="Overlay_Click" />
+        <CheckBox Name="OnTop" Content="Always on top" Click="Option_Changed" />
+        <CheckBox Name="CheckUpdates" Content="Look for updates when it opens" ToolTip="Asks GitHub for the newest version. Nothing is installed without your click" Click="Option_Changed" />
+      </StackPanel>
+    </ScrollViewer>
+    <DockPanel Grid.Row="2" Grid.ColumnSpan="2" Height="190" Margin="0,12,0,0">
+      <DockPanel Dock="Top" Margin="0,0,0,6">
+        <Button DockPanel.Dock="Right" Content="Play all tracks" Click="PlayAllTracks_Click" />
+        <TextBlock Text="Tracks" FontWeight="SemiBold" VerticalAlignment="Center" />
+      </DockPanel>
+      <Grid DockPanel.Dock="Top" Margin="8,0,24,4" Opacity="0.75">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="36" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="60" />
+          <ColumnDefinition Width="150" />
+          <ColumnDefinition Width="70" />
+          <ColumnDefinition Width="72" />
+          <ColumnDefinition Width="72" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="#" FontWeight="SemiBold" />
+        <TextBlock Grid.Column="1" Text="Track name" FontWeight="SemiBold" />
+        <TextBlock Grid.Column="2" Text="Channel" FontWeight="SemiBold" />
+        <TextBlock Grid.Column="3" Text="Instrument" FontWeight="SemiBold" />
+        <TextBlock Grid.Column="4" Text="Notes" FontWeight="SemiBold" />
+        <TextBlock Grid.Column="5" Text="Mute" FontWeight="SemiBold" TextAlignment="Center" />
+        <TextBlock Grid.Column="6" Text="Solo" FontWeight="SemiBold" TextAlignment="Center" />
+      </Grid>
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ItemsControl Name="TrackList" Margin="8,0,24,0" Focusable="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Grid Name="Row" Margin="0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="36" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="60" />
+                  <ColumnDefinition Width="150" />
+                  <ColumnDefinition Width="70" />
+                  <ColumnDefinition Width="72" />
+                  <ColumnDefinition Width="72" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center" Text="{Binding Number}" />
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" Text="{Binding Name}" ToolTip="{Binding Name}" />
+                <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="{Binding ChannelText}" />
+                <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="{Binding Instrument}" />
+                <TextBlock Grid.Column="4" VerticalAlignment="Center" Text="{Binding NoteCount}" />
+                <ToggleButton Grid.Column="5" Content="Mute" HorizontalAlignment="Stretch" Padding="4,3" Margin="4,0" IsChecked="{Binding IsMuted}" Click="Track_Click" />
+                <ToggleButton Grid.Column="6" Content="Solo" HorizontalAlignment="Stretch" Padding="4,3" Margin="4,0" IsChecked="{Binding IsSoloed}" Click="Track_Click" />
+              </Grid>
+              <DataTemplate.Triggers>
+                <DataTrigger Value="False" Binding="{Binding IsAudible}">
+                  <Setter TargetName="Row" Property="UIElement.Opacity" Value="0.5" />
+                </DataTrigger>
+              </DataTemplate.Triggers>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </DockPanel>
+    <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="0,12,0,0">
+      <TextBlock Name="NowPlaying" Text="No song selected" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+      <DockPanel Margin="0,6,0,6">
+        <TextBlock Name="TimeText" DockPanel.Dock="Right" Text="0:00 / 0:00" VerticalAlignment="Center" Margin="12,0,0,0" />
+        <Slider Name="SeekSlider" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" VerticalAlignment="Center" AutomationProperties.Name="Song position" ValueChanged="SeekSlider_ValueChanged" />
+      </DockPanel>
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <TextBlock Name="SpeedText" Text="Speed 1.00x" VerticalAlignment="Center" Margin="0,0,8,0" />
+          <Slider Name="SpeedSlider" Width="150" Minimum="0.25" Maximum="2" Value="1" TickFrequency="0.05" IsSnapToTickEnabled="True" VerticalAlignment="Center" AutomationProperties.Name="Speed" ValueChanged="SpeedSlider_ValueChanged" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <Button Name="PlayButton" Content="Play (F1)" MinWidth="100" Click="Play_Click" />
+          <Button Content="−10 s (F2)" Margin="8,0,0,0" Click="Back_Click" />
+          <Button Content="+10 s (F3)" Margin="8,0,0,0" Click="Forward_Click" />
+          <Button Content="Stop (F4)" Margin="8,0,0,0" Click="Stop_Click" />
+          <Button Content="Next" Margin="8,0,0,0" Click="Next_Click" />
+        </StackPanel>
+      </DockPanel>
+    </StackPanel>
+    <TextBlock Name="StatusText" Grid.Row="4" Grid.ColumnSpan="2" Margin="0,12,0,0" Opacity="0.75" TextWrapping="Wrap" />
+  </Grid>
+</Window>
