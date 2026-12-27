@@ -74,32 +74,16 @@ jobs:
           path: release
           if-no-files-found: error
 
-  release:
+  draft:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      TAG: v${{ needs.build.outputs.version }}
     steps:
-      - name: Is this version new?
-        id: check
-        run: |
-          if gh release view "$TAG" > /dev/null 2>&1; then
-            echo "$TAG is already published. Raise <Version> to publish a new one."
-          else
-            echo "new=yes" >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.check.outputs.new == 'yes'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: release
-          path: release
-      - name: Publish
-        if: steps.check.outputs.new == 'yes'
-        run: |
-          (cd release && sha256sum -c B3RHub.exe.sha256)
-          gh release create "$TAG" release/* --target "$GITHUB_SHA" --title "b3r Hub ${TAG#v}" --generate-notes
+          path: all
+      - run: gh release create windows-check all/*/* --draft --target "$GITHUB_SHA" --title "Test build, not published"
