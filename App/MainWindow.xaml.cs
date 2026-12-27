@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -84,6 +85,8 @@ public partial class MainWindow : Window
 
 	private Performance? _plan;
 
+	private HeldKeys _held = new HeldKeys(new List<PlayEvent>());
+
 	private int _nextCue;
 
 	private double _lastPosition;
@@ -131,6 +134,20 @@ public partial class MainWindow : Window
 		}
 	}
 
+	/// <summary>How solid the overlay's panel is, in percent.</summary>
+	internal double PanelOpacity
+	{
+		get
+		{
+			return Math.Clamp(_settings.PanelOpacity, 70.0, 100.0);
+		}
+		set
+		{
+			_settings.PanelOpacity = value;
+			_saveAt = Environment.TickCount64 + 1000;
+		}
+	}
+
 	internal (bool WarmUp, bool Fumble, bool Practice) Act => (WarmUp: _settings.WarmUp, Fumble: _settings.Fumble, Practice: _settings.Practice);
 
 	private void ConnectBlade()
@@ -169,7 +186,7 @@ public partial class MainWindow : Window
 		try
 		{
 			BladeConfig bladeConfig = BladeConfig.Load();
-			_overlay.ShowBladeKeys(bladeConfig);
+			_overlay.ShowBladeConfig(bladeConfig);
 			return bladeConfig;
 		}
 		catch (Exception ex) when ((ex is IOException || ex is InvalidDataException || ex is JsonException || ex is UnauthorizedAccessException) ? true : false)
@@ -225,6 +242,26 @@ public partial class MainWindow : Window
 		_overlay.ShowBlade(_blade.IsOn, _front.CanReceiveKeys(robloxOnly: true));
 	}
 
+	/// <summary>Saves a change to the Blade Ball settings and uses it at once.</summary>
+	internal void ChangeBlade(Action<JsonObject> edit)
+	{
+		try
+		{
+			BladeConfig.Change(edit);
+		}
+		catch (Exception ex) when (ex is IOException or InvalidDataException or JsonException or UnauthorizedAccessException or InvalidOperationException)
+		{
+			_overlay.ShowBladeMessage("Couldn't save the settings: " + ex.Message);
+			return;
+		}
+		_overlay.ShowBladeMessage("");
+		BladeConfig? config = LoadBlade();
+		if (config != null && Page == AppPage.Blade)
+		{
+			_blade.Listen(config);
+		}
+	}
+
 	internal void EditBlade()
 	{
 		try
@@ -262,6 +299,7 @@ public partial class MainWindow : Window
 				if (!_quitting)
 				{
 					_marks.ShowHeld(held);
+					_overlay.ShowHeld(held);
 				}
 			}));
 		};
@@ -674,6 +712,7 @@ public partial class MainWindow : Window
 			}
 			_plan = performance;
 			_planFor = tuple;
+			_held = new HeldKeys(events);
 			_player.SetEvents(events, performance.Duration, position);
 			FindNextCue(position.GetValueOrDefault());
 			_overlay.ShowPlan(performance);
@@ -929,7 +968,7 @@ public partial class MainWindow : Window
 		UpdateClock();
 	}
 
-	private void Skip(double seconds)
+	internal void Skip(double seconds)
 	{
 		_player.Seek(_player.Position + seconds);
 		UpdateClock();
@@ -951,7 +990,10 @@ public partial class MainWindow : Window
 		TimeText.Text = Format(position) + " / " + Format(_plan?.Duration ?? 0.0);
 		Performance plan = _plan;
 		double fraction = ((plan != null && plan.Duration > 0.0) ? (position / _plan.Duration) : 0.0);
-		_overlay.ShowProgress(TimeText.Text, fraction, _player.IsPlaying, StatusText.Text);
+		bool playing = _player.IsPlaying;
+		_overlay.ShowProgress(Format(position), Format(_plan?.Duration ?? 0.0), fraction, playing, position > 0.0, StatusText.Text);
+		// The clock ticks ten times a second, so short notes since the last tick count too.
+		_overlay.ShowKeys(playing ? _held.Between(position - 0.1 * _player.Speed, position) : new HashSet<int>(), _settings.Use88Keys);
 		if (!SeekSlider.IsMouseCaptureWithin)
 		{
 			_updatingSlider = true;

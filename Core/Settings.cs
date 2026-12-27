@@ -43,6 +43,8 @@ public sealed class Settings
 
 	public bool Practice { get; set; }
 
+	public double PanelOpacity { get; set; } = 95.0;
+
 	public double? OverlayLeft { get; set; }
 
 	public double? OverlayTop { get; set; }

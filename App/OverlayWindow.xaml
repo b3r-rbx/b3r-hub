@@ -1,103 +1,504 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Window x:Class="B3RHub.OverlayWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="b3r Hub" Width="380" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True" Background="#00FFFFFF" ResizeMode="NoResize" Topmost="True" ShowInTaskbar="False" ShowActivated="False" Focusable="False" WindowStartupLocation="Manual" Foreground="#F2F2F5" FontFamily="Segoe UI" FontSize="12">
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:B3RHub" x:Class="B3RHub.OverlayWindow" Title="b3r Hub" Width="380" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True" Background="#00FFFFFF" ResizeMode="NoResize" Topmost="True" ShowInTaskbar="False" ShowActivated="False" Focusable="False" WindowStartupLocation="Manual" Foreground="#F1F2F5" FontFamily="./Fonts/#Barlow, Segoe UI" FontSize="14">
   <FrameworkElement.Resources>
     <ResourceDictionary>
-      <SolidColorBrush x:Key="WarmUpBrush" Color="#F2B84B" />
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#262930" />
+      <SolidColorBrush x:Key="RaisedBrush" Color="#353943" />
+      <SolidColorBrush x:Key="LineBrush" Color="#434854" />
+      <SolidColorBrush x:Key="TextBrush" Color="#F1F2F5" />
+      <SolidColorBrush x:Key="QuietBrush" Color="#B0B5C0" />
+      <SolidColorBrush x:Key="InkBrush" Color="#16181D" />
+      <SolidColorBrush x:Key="PlayingBrush" Color="#5BE08A" />
+      <SolidColorBrush x:Key="WarmUpBrush" Color="#F5BE55" />
+      <SolidColorBrush x:Key="ProblemBrush" Color="#FF9A8E" />
       <SolidColorBrush x:Key="PracticeBrush" Color="#BE9AF5" />
       <SolidColorBrush x:Key="SongBrush" Color="#7AA3F8" />
-      <SolidColorBrush x:Key="FumbleBrush" Color="#FF8A80" />
-      <SolidColorBrush x:Key="TextBrush" Color="#F2F2F5" />
-      <SolidColorBrush x:Key="PlayingBrush" Color="#4ADE80" />
-      <SolidColorBrush x:Key="PerfectBrush" Color="#9CCC70" />
-      <SolidColorBrush x:Key="GreatBrush" Color="#5FA8D3" />
-      <SolidColorBrush x:Key="GoodBrush" Color="#DCB548" />
-      <SolidColorBrush x:Key="MissBrush" Color="#F0705F" />
+      <SolidColorBrush x:Key="FumbleBrush" Color="#FF8A7A" />
+      <SolidColorBrush x:Key="PerfectBrush" Color="#A6D47B" />
+      <SolidColorBrush x:Key="GreatBrush" Color="#74B9E2" />
+      <SolidColorBrush x:Key="GoodBrush" Color="#E3BE55" />
+      <SolidColorBrush x:Key="MissBrush" Color="#FF8A7A" />
+      <Geometry x:Key="Icon.compact">M6,15 L12,9 L18,15</Geometry>
+      <Geometry x:Key="Icon.expand">M6,9 L12,15 L18,9</Geometry>
+      <Geometry x:Key="Icon.gear">M4,7 H13 M17,7 H20 M4,17 H7 M11,17 H20 M15,4.5 V9.5 M9,14.5 V19.5</Geometry>
+      <Geometry x:Key="Icon.hide">M5,12 H19</Geometry>
+      <Geometry x:Key="Icon.back">M15,6 L9,12 L15,18</Geometry>
+      <Geometry x:Key="Icon.prev">M18,6 L10,12 L18,18 Z M6,6 V18</Geometry>
+      <Geometry x:Key="Icon.next">M6,6 L14,12 L6,18 Z M18,6 V18</Geometry>
+      <Geometry x:Key="Icon.stop">M7,7 H17 V17 H7 Z</Geometry>
+      <Geometry x:Key="Icon.star">M12,4 L14.5,9.2 20.2,10 16.1,14 17.1,19.7 12,17 6.9,19.7 7.9,14 3.8,10 9.5,9.2 Z</Geometry>
+      <Geometry x:Key="Icon.folder">M3,7 H9 L11,9 H21 V19 H3 Z</Geometry>
+      <Geometry x:Key="Icon.piano">M4,5 H20 V19 H4 Z M9.3,5 V19 M14.7,5 V19</Geometry>
+      <Geometry x:Key="Icon.rhythm">M6,4 V13 M12,4 V9 M18,4 V16 M6,17 V20 M12,13 V20 M18,20 V20.1</Geometry>
+      <Geometry x:Key="Icon.blade">M4,20 C5,11 10,6 18,5 M15,3 L19,5 L17,9</Geometry>
+      <Geometry x:Key="Icon.check">M5,12.5 L10,17.5 L19,7</Geometry>
+      <Geometry x:Key="Icon.play">M7,4 L20,12 L7,20 Z</Geometry>
+      <Geometry x:Key="Icon.pause">M7,5 H9 V19 H7 Z M15,5 H17 V19 H15 Z</Geometry>
       <Style x:Key="Flat" TargetType="{x:Type ButtonBase}">
         <Setter Property="Focusable" Value="False" />
-        <Setter Property="Foreground" Value="#F2F2F5" />
-        <Setter Property="Background" Value="#26FFFFFF" />
-        <Setter Property="MinWidth" Value="32" />
-        <Setter Property="Height" Value="28" />
-        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="10,0" />
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="{x:Type ButtonBase}">
-              <Border Name="Face" Background="{TemplateBinding Control.Background}" CornerRadius="5" Padding="6,0">
+              <Border Name="Face" Background="{TemplateBinding Control.Background}" CornerRadius="7" Padding="{TemplateBinding Control.Padding}">
                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
               </Border>
               <ControlTemplate.Triggers>
                 <Trigger Property="UIElement.IsMouseOver" Value="True">
-                  <Setter TargetName="Face" Property="UIElement.Opacity" Value="0.75" />
+                  <Setter TargetName="Face" Property="UIElement.Opacity" Value="0.8" />
                 </Trigger>
-                <Trigger Property="FrameworkElement.Tag" Value="current">
-                  <Setter TargetName="Face" Property="Border.Background" Value="#4D2F6FED" />
+                <Trigger Property="UIElement.IsEnabled" Value="False">
+                  <Setter TargetName="Face" Property="UIElement.Opacity" Value="0.5" />
                 </Trigger>
-                <Trigger Property="ToggleButton.IsChecked" Value="True">
-                  <Setter TargetName="Face" Property="Border.Background" Value="#2F6FED" />
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="ToggleButton.IsChecked" Value="True">
+            <Setter Property="Background" Value="{StaticResource LineBrush}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="Main" TargetType="{x:Type ButtonBase}" BasedOn="{StaticResource Flat}">
+        <Setter Property="Background" Value="{StaticResource TextBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+      </Style>
+      <Style x:Key="Quiet" TargetType="{x:Type ButtonBase}" BasedOn="{StaticResource Flat}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource QuietBrush}" />
+        <Style.Triggers>
+          <Trigger Property="ToggleButton.IsChecked" Value="True">
+            <Setter Property="Background" Value="{StaticResource RaisedBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="Segment" TargetType="{x:Type ButtonBase}" BasedOn="{StaticResource Quiet}">
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Padding" Value="4,0" />
+        <Setter Property="Margin" Value="1,0" />
+      </Style>
+      <Style x:Key="Tab" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{StaticResource QuietBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Margin" Value="0,0,18,0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ToggleButton}">
+              <Grid Background="Transparent">
+                <ContentPresenter VerticalAlignment="Center" />
+                <Border Name="Mark" Height="2" VerticalAlignment="Bottom" />
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="Mark" Property="Background" Value="{StaticResource TextBrush}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+          </Trigger>
+          <Trigger Property="IsChecked" Value="True">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="Card" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ToggleButton}">
+              <Border Name="Face" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.5" CornerRadius="8" Padding="9,7">
+                <ContentPresenter VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Face" Property="Opacity" Value="0.85" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="IsChecked" Value="True">
+            <Setter Property="Background" Value="{StaticResource RaisedBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource TextBrush}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="Check" TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource Flat}">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ToggleButton}">
+              <Border Name="Face" Background="{TemplateBinding Background}" CornerRadius="7">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <local:Glyph x:Name="Tick" Data="{StaticResource Icon.check}" Width="14" Height="14" Margin="0,0,6,0" Visibility="Collapsed" />
+                  <ContentPresenter />
+                </StackPanel>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Face" Property="Opacity" Value="0.8" />
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="Tick" Property="Visibility" Value="Visible" />
                 </Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
           </Setter.Value>
         </Setter>
       </Style>
-      <Style x:Key="Icon" TargetType="{x:Type ButtonBase}" BasedOn="{StaticResource Flat}">
-        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
-      </Style>
-      <Style x:Key="Option" TargetType="{x:Type CheckBox}" BasedOn="{StaticResource {x:Type CheckBox}}">
+      <Style x:Key="Cap" TargetType="{x:Type ContentControl}">
         <Setter Property="Focusable" Value="False" />
-        <Setter Property="Foreground" Value="#F2F2F5" />
-        <EventSetter Event="Click" Handler="Option_Click" />
-      </Style>
-      <Style x:Key="RhythmOption" TargetType="{x:Type CheckBox}" BasedOn="{StaticResource {x:Type CheckBox}}">
-        <Setter Property="Focusable" Value="False" />
-        <Setter Property="Foreground" Value="#F2F2F5" />
-        <EventSetter Event="Click" Handler="RhythmOption_Click" />
-      </Style>
-      <Style x:Key="Level" TargetType="{x:Type Slider}" BasedOn="{StaticResource {x:Type Slider}}">
-        <Setter Property="Focusable" Value="False" />
-        <Setter Property="Slider.TickFrequency" Value="1" />
-        <Setter Property="Slider.IsSnapToTickEnabled" Value="True" />
-        <Setter Property="Slider.IsMoveToPointEnabled" Value="True" />
         <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ContentControl}">
+              <Border Background="{StaticResource LineBrush}" CornerRadius="4" Padding="6,1">
+                <TextBlock Text="{TemplateBinding Content}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <!-- The one big button of a page. Its Tag says what it shows: play, pause, stop or wait. -->
+      <Style x:Key="Start" TargetType="{x:Type Button}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+        <Setter Property="Background" Value="{StaticResource TextBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="Face" Background="{TemplateBinding Background}" CornerRadius="7" Padding="8,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <local:Glyph x:Name="Sign" Data="{StaticResource Icon.play}" Filled="True" Width="13" Height="13" />
+                  <ContentPresenter Name="Words" Margin="8,0,0,0" VerticalAlignment="Center" />
+                  <Border Background="#24000000" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="F1" FontSize="11" />
+                  </Border>
+                </StackPanel>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="Content" Value="{x:Null}">
+                  <Setter TargetName="Words" Property="Visibility" Value="Collapsed" />
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Face" Property="Opacity" Value="0.88" />
+                </Trigger>
+                <Trigger Property="Tag" Value="pause">
+                  <Setter TargetName="Sign" Property="Data" Value="{StaticResource Icon.pause}" />
+                </Trigger>
+                <Trigger Property="Tag" Value="stop">
+                  <Setter TargetName="Sign" Property="Data" Value="{StaticResource Icon.stop}" />
+                </Trigger>
+                <Trigger Property="Tag" Value="wait">
+                  <Setter TargetName="Sign" Property="Data" Value="{StaticResource Icon.stop}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="Tag" Value="pause">
+            <Setter Property="Background" Value="{StaticResource PlayingBrush}" />
+          </Trigger>
+          <Trigger Property="Tag" Value="stop">
+            <Setter Property="Background" Value="{StaticResource PlayingBrush}" />
+          </Trigger>
+          <Trigger Property="Tag" Value="wait">
+            <Setter Property="Background" Value="{StaticResource WarmUpBrush}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="Switch" TargetType="{x:Type CheckBox}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        <Setter Property="MinHeight" Value="33" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type CheckBox}">
+              <DockPanel Background="Transparent">
+                <Border Name="Rail" DockPanel.Dock="Right" Width="34" Height="20" CornerRadius="10" Padding="3" VerticalAlignment="Center" Background="{StaticResource LineBrush}">
+                  <Border Name="Knob" Width="14" Height="14" CornerRadius="7" HorizontalAlignment="Left" Background="{StaticResource TextBrush}" />
+                </Border>
+                <ContentPresenter VerticalAlignment="Center" />
+              </DockPanel>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="Rail" Property="Background" Value="{StaticResource TextBrush}" />
+                  <Setter TargetName="Knob" Property="Background" Value="{StaticResource InkBrush}" />
+                  <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="Rail" TargetType="{x:Type RepeatButton}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type RepeatButton}">
+              <Grid Background="Transparent">
+                <Border Height="6" CornerRadius="3" Background="{TemplateBinding Background}" />
+              </Grid>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="Level" TargetType="{x:Type Slider}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="TickFrequency" Value="1" />
+        <Setter Property="IsSnapToTickEnabled" Value="True" />
+        <Setter Property="IsMoveToPointEnabled" Value="True" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Slider}">
+              <Grid Height="26" Background="Transparent">
+                <Border Height="6" CornerRadius="3" Background="{StaticResource LineBrush}" />
+                <Track Name="PART_Track">
+                  <Track.DecreaseRepeatButton>
+                    <RepeatButton Style="{StaticResource Rail}" Background="{StaticResource TextBrush}" Command="Slider.DecreaseLarge" />
+                  </Track.DecreaseRepeatButton>
+                  <Track.IncreaseRepeatButton>
+                    <RepeatButton Style="{StaticResource Rail}" Command="Slider.IncreaseLarge" />
+                  </Track.IncreaseRepeatButton>
+                  <Track.Thumb>
+                    <Thumb Focusable="False">
+                      <Thumb.Template>
+                        <ControlTemplate TargetType="{x:Type Thumb}">
+                          <Ellipse Width="16" Height="16" Fill="{StaticResource TextBrush}" />
+                        </ControlTemplate>
+                      </Thumb.Template>
+                    </Thumb>
+                  </Track.Thumb>
+                </Track>
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.45" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style TargetType="{x:Type ScrollBar}">
+        <Setter Property="Width" Value="8" />
+        <Setter Property="MinWidth" Value="8" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ScrollBar}">
+              <Grid Background="Transparent">
+                <Track Name="PART_Track" IsDirectionReversed="True">
+                  <Track.DecreaseRepeatButton>
+                    <RepeatButton Style="{StaticResource Rail}" Command="ScrollBar.PageUpCommand" />
+                  </Track.DecreaseRepeatButton>
+                  <Track.IncreaseRepeatButton>
+                    <RepeatButton Style="{StaticResource Rail}" Command="ScrollBar.PageDownCommand" />
+                  </Track.IncreaseRepeatButton>
+                  <Track.Thumb>
+                    <Thumb Focusable="False">
+                      <Thumb.Template>
+                        <ControlTemplate TargetType="{x:Type Thumb}">
+                          <Grid Background="Transparent">
+                            <Border Width="4" CornerRadius="2" HorizontalAlignment="Right" Background="{StaticResource LineBrush}" />
+                          </Grid>
+                        </ControlTemplate>
+                      </Thumb.Template>
+                    </Thumb>
+                  </Track.Thumb>
+                </Track>
+              </Grid>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
       </Style>
     </ResourceDictionary>
   </FrameworkElement.Resources>
-  <Border Background="#E61B1C22" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="10" Padding="12,8,12,10">
+  <Border Name="Panel" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="12" Padding="11,7,11,11">
     <StackPanel>
-      <Grid Name="Header" Background="#00FFFFFF" Cursor="SizeAll" MouseLeftButtonDown="Header_MouseDown" MouseMove="Header_MouseMove" MouseLeftButtonUp="Header_MouseUp" LostMouseCapture="Header_LostCapture">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="*" />
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <TextBlock Name="TitleText" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-        <TextBlock Name="CompactTime" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
-        <Button Name="CompactPlay" Grid.Column="2" Style="{StaticResource Icon}" Content="" Background="#2F6FED" Margin="8,0,0,0" Cursor="Arrow" Visibility="Collapsed" ToolTip="Play or pause (F1)" AutomationProperties.Name="Play or pause" Click="CompactPlay_Click" />
-        <Button Name="CompactButton" Grid.Column="3" Style="{StaticResource Icon}" Content="" Background="#00FFFFFF" Margin="8,0,0,0" Cursor="Arrow" AutomationProperties.Name="Switch compact view" Click="Compact_Click" />
-        <Button Grid.Column="4" Style="{StaticResource Icon}" Content="" Background="#00FFFFFF" Margin="0" Cursor="Arrow" ToolTip="Hide (F6 brings it back)" AutomationProperties.Name="Hide overlay" Click="Hide_Click" />
-        <Button Grid.Column="5" Style="{StaticResource Icon}" Content="" Background="#00FFFFFF" Margin="0" Cursor="Arrow" ToolTip="Quit b3r Hub" AutomationProperties.Name="Quit b3r Hub" Click="Quit_Click" />
+      <Grid Name="Header" Background="Transparent" Cursor="SizeAll" MouseLeftButtonDown="Header_MouseDown" MouseMove="Header_MouseMove" MouseLeftButtonUp="Header_MouseUp" LostMouseCapture="Header_LostCapture">
+        <DockPanel Name="FullHeader">
+          <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Width="30" Padding="0" ToolTip="Hide (F6 brings it back)" AutomationProperties.Name="Hide overlay" Click="Hide_Click">
+            <local:Glyph Data="{StaticResource Icon.hide}" />
+          </Button>
+          <ToggleButton Name="SettingsButton" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Width="30" Padding="0" ToolTip="Settings" AutomationProperties.Name="Settings" Click="Settings_Click">
+            <local:Glyph Data="{StaticResource Icon.gear}" />
+          </ToggleButton>
+          <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Width="30" Padding="0" ToolTip="Compact view" AutomationProperties.Name="Compact view" Click="Compact_Click">
+            <local:Glyph Data="{StaticResource Icon.compact}" />
+          </Button>
+          <StackPanel Orientation="Horizontal">
+            <ToggleButton Name="PianoMode" Style="{StaticResource Quiet}" Padding="11,0" Margin="0,0,2,0" Content="Piano" Click="Mode_Click" />
+            <ToggleButton Name="RhythmMode" Style="{StaticResource Quiet}" Padding="11,0" Margin="0,0,2,0" Content="Rhythm" Click="Mode_Click" />
+            <ToggleButton Name="BladeMode" Style="{StaticResource Quiet}" Padding="11,0" Margin="0,0,2,0" Content="Blade Ball" Click="Mode_Click" />
+          </StackPanel>
+        </DockPanel>
+        <DockPanel Name="CompactHeader" Visibility="Collapsed">
+          <StackPanel Orientation="Horizontal">
+            <ToggleButton Name="PianoSmall" Style="{StaticResource Quiet}" Width="30" Padding="0" ToolTip="Piano" AutomationProperties.Name="Piano" Click="Mode_Click">
+              <local:Glyph Data="{StaticResource Icon.piano}" />
+            </ToggleButton>
+            <ToggleButton Name="RhythmSmall" Style="{StaticResource Quiet}" Width="30" Padding="0" ToolTip="Rhythm" AutomationProperties.Name="Rhythm" Click="Mode_Click">
+              <local:Glyph Data="{StaticResource Icon.rhythm}" />
+            </ToggleButton>
+            <ToggleButton Name="BladeSmall" Style="{StaticResource Quiet}" Width="30" Padding="0" ToolTip="Blade Ball" AutomationProperties.Name="Blade Ball" Click="Mode_Click">
+              <local:Glyph Data="{StaticResource Icon.blade}" />
+            </ToggleButton>
+          </StackPanel>
+          <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Width="30" Padding="0" ToolTip="Show everything" AutomationProperties.Name="Show everything" Click="Compact_Click">
+            <local:Glyph Data="{StaticResource Icon.expand}" />
+          </Button>
+          <Button Name="CompactNext" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Width="30" Padding="0" ToolTip="Next song" AutomationProperties.Name="Next song" Click="Next_Click">
+            <local:Glyph Data="{StaticResource Icon.next}" />
+          </Button>
+          <Button Name="CompactPlay" DockPanel.Dock="Right" Height="32" Margin="6,0,2,0" ToolTip="Start or stop (F1)" AutomationProperties.Name="Start or stop" Style="{StaticResource Start}" Click="CompactPlay_Click" />
+          <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
+            <TextBlock Name="CompactTitle" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+            <TextBlock Name="CompactLine" FontSize="12" Margin="0,-2,0,0" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+        </DockPanel>
       </Grid>
-      <Border Name="UpdateBar" Background="#332F6FED" CornerRadius="5" Padding="8,6" Margin="0,6,0,2" Visibility="Collapsed">
+      <Border Name="UpdateBar" Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="10" Margin="0,8,0,2" Visibility="Collapsed">
         <StackPanel>
           <TextBlock Name="UpdateText" TextWrapping="Wrap" />
-          <StackPanel Name="UpdateButtons" Orientation="Horizontal" Margin="0,6,0,0">
-            <Button Name="UpdateNow" Style="{StaticResource Flat}" Content="Update" Background="#2F6FED" ToolTip="Downloads the new version, then restarts b3r Hub" Click="UpdateNow_Click" />
-            <Button Name="UpdatePage" Style="{StaticResource Flat}" Content="What's new" ToolTip="Opens the release on GitHub" Click="UpdatePage_Click" />
-            <Button Style="{StaticResource Flat}" Content="Later" ToolTip="Asks again the next time b3r Hub opens" Click="UpdateLater_Click" />
+          <StackPanel Name="UpdateButtons" Orientation="Horizontal" Margin="0,8,0,0">
+            <Button Name="UpdateNow" Style="{StaticResource Main}" Height="30" Margin="0,0,6,0" Content="Update" ToolTip="Downloads the new version, then restarts b3r Hub" Click="UpdateNow_Click" />
+            <Button Name="UpdatePage" Style="{StaticResource Flat}" Background="{StaticResource RaisedBrush}" Height="30" Content="What's new" ToolTip="Opens the release on GitHub" Click="UpdatePage_Click" />
+            <Button Style="{StaticResource Quiet}" Height="30" Content="Later" ToolTip="Asks again the next time b3r Hub opens" Click="UpdateLater_Click" />
           </StackPanel>
         </StackPanel>
       </Border>
-      <UniformGrid Name="ModeBar" Rows="1" Margin="0,6,-4,2">
-        <ToggleButton Name="PianoMode" Style="{StaticResource Flat}" Content="Piano" Click="Mode_Click" />
-        <ToggleButton Name="RhythmMode" Style="{StaticResource Flat}" Content="Rhythm" Click="Mode_Click" />
-        <ToggleButton Name="BladeMode" Style="{StaticResource Flat}" Content="Blade Ball" Click="Mode_Click" />
-      </UniformGrid>
+      <StackPanel Name="SettingsView" Margin="0,10,0,0" Visibility="Collapsed">
+        <StackPanel Orientation="Horizontal" Margin="-8,0,0,6">
+          <Button Style="{StaticResource Quiet}" Width="30" Padding="0" ToolTip="Back" AutomationProperties.Name="Back" Click="SettingsBack_Click">
+            <local:Glyph Data="{StaticResource Icon.back}" />
+          </Button>
+          <TextBlock Name="SettingsTitle" Text="Settings" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" Margin="4,0,0,0" />
+        </StackPanel>
+        <StackPanel Name="SettingsMain">
+          <DockPanel Name="OpacityRow" Margin="0,2">
+            <TextBlock Name="OpacityName" Text="Panel opacity" Width="98" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}" />
+            <TextBlock Name="OpacityValue" DockPanel.Dock="Right" Width="56" TextAlignment="Right" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <Slider Name="OpacitySlider" Style="{StaticResource Level}" Minimum="70" Maximum="100" AutomationProperties.Name="Panel opacity" ValueChanged="Opacity_Changed" />
+          </DockPanel>
+          <CheckBox Name="RobloxOnly" Style="{StaticResource Switch}" ToolTip="Pauses when you switch to another window" AutomationProperties.Name="Only play the piano into Roblox" Click="Option_Click">
+            <DockPanel>
+              <TextBlock Text="Only play the piano into Roblox" VerticalAlignment="Center" />
+            </DockPanel>
+          </CheckBox>
+          <CheckBox Name="CheckUpdates" Style="{StaticResource Switch}" AutomationProperties.Name="Look for updates when it opens" Click="Option_Click">
+            <DockPanel>
+              <TextBlock Text="Look for updates when it opens" VerticalAlignment="Center" />
+            </DockPanel>
+          </CheckBox>
+          <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Margin="0,8,0,0" Padding="0,10,0,3">
+            <StackPanel>
+              <TextBlock Text="Hotkeys" FontWeight="SemiBold" Margin="0,0,0,8" />
+              <UniformGrid Columns="2">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                  <ContentControl Margin="0,0,8,0" Style="{StaticResource Cap}" Content="F1" />
+                  <TextBlock Text="Start or pause" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                  <ContentControl Margin="0,0,8,0" Style="{StaticResource Cap}" Content="F4" />
+                  <TextBlock Text="Stop" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                  <ContentControl Margin="0,0,8,0" Style="{StaticResource Cap}" Content="F2" />
+                  <TextBlock Text="Back 10 seconds" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                  <ContentControl Margin="0,0,8,0" Style="{StaticResource Cap}" Content="F3" />
+                  <TextBlock Text="Forward 10 seconds" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                  <ContentControl Margin="0,0,8,0" Style="{StaticResource Cap}" Content="F5" />
+                  <TextBlock Text="Rhythm marks" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                  <ContentControl Margin="0,0,8,0" Style="{StaticResource Cap}" Content="F7" />
+                  <TextBlock Text="Rhythm recording" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                  <ContentControl Margin="0,0,8,0" Style="{StaticResource Cap}" Content="F6" />
+                  <TextBlock Text="Show or hide" VerticalAlignment="Center" />
+                </StackPanel>
+              </UniformGrid>
+            </StackPanel>
+          </Border>
+          <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Foreground="{StaticResource ProblemBrush}" Content="Quit b3r Hub" Click="Quit_Click" />
+              <Button Style="{StaticResource Flat}" Content="Log" Margin="0,0,6,0" Click="OpenLog_Click" />
+              <Button Style="{StaticResource Flat}" Content="Open full window" HorizontalAlignment="Left" Click="FullWindow_Click" />
+            </DockPanel>
+          </Border>
+          <TextBlock Name="VersionText" FontSize="12" Foreground="{StaticResource QuietBrush}" Margin="0,10,0,0" />
+        </StackPanel>
+        <DockPanel Name="LogPanel" Height="300" Visibility="Collapsed">
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <Button Style="{StaticResource Flat}" Content="Copy" Margin="0,0,6,0" Click="CopyLog_Click" />
+            <Button Style="{StaticResource Flat}" Content="Clear" Margin="0,0,10,0" Click="ClearLog_Click" />
+            <TextBlock Text="Newest first" Foreground="{StaticResource QuietBrush}" VerticalAlignment="Center" />
+          </StackPanel>
+          <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto">
+            <ItemsControl Name="LogItems" Focusable="False" Margin="0,0,8,0">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock TextWrapping="Wrap" Margin="0,0,0,4" Text="{Binding Mode=OneWay}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DockPanel>
+      </StackPanel>
       <StackPanel Name="PianoView">
-        <Grid Name="SeekBar" Height="18" Background="#00FFFFFF" Cursor="Hand" Margin="0,4,0,0" MouseLeftButtonDown="SeekBar_MouseDown" SizeChanged="SeekBar_SizeChanged">
-          <Grid Name="PartsAhead" Height="5" VerticalAlignment="Center" IsHitTestVisible="False" Opacity="0.35">
+        <StackPanel Name="PianoHead">
+          <DockPanel Background="Transparent" Cursor="SizeAll" MouseLeftButtonDown="Header_MouseDown" Margin="0,10,0,0">
+            <StackPanel DockPanel.Dock="Right" Margin="12,1,0,0">
+              <TextBlock Name="TimeText" Text="0:00" FontSize="24" FontWeight="SemiBold" TextAlignment="Right" />
+              <TextBlock Name="LengthText" FontSize="12" Foreground="{StaticResource QuietBrush}" TextAlignment="Right" Margin="0,-3,0,0" />
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Name="TitleText" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+              <DockPanel>
+                <Ellipse Name="PianoDot" Width="8" Height="8" Margin="0,7,7,0" VerticalAlignment="Top" Fill="{StaticResource QuietBrush}" />
+                <TextBlock TextWrapping="Wrap">
+                  <Run Name="PianoState" FontWeight="SemiBold" Foreground="{StaticResource QuietBrush}" />
+                  <Run Name="PianoHint" Foreground="{StaticResource QuietBrush}" />
+                </TextBlock>
+              </DockPanel>
+            </StackPanel>
+          </DockPanel>
+          <local:KeyboardView x:Name="PianoKeys" Height="44" Margin="0,8,0,0" />
+        </StackPanel>
+        <Grid Name="SeekBar" Height="18" Background="Transparent" Cursor="Hand" Margin="0,5,0,0" MouseLeftButtonDown="SeekBar_MouseDown" SizeChanged="SeekBar_SizeChanged">
+          <Grid Name="PartsAhead" Height="6" VerticalAlignment="Center" IsHitTestVisible="False" Opacity="0.35">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="0" />
               <ColumnDefinition Width="0" />
@@ -107,7 +508,7 @@
             <Border Grid.Column="1" Background="{StaticResource PracticeBrush}" />
             <Border Grid.Column="2" Background="{StaticResource SongBrush}" />
           </Grid>
-          <Grid Name="PartsPlayed" Height="5" VerticalAlignment="Center" IsHitTestVisible="False">
+          <Grid Name="PartsPlayed" Height="6" VerticalAlignment="Center" IsHitTestVisible="False" Opacity="1">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="0" />
               <ColumnDefinition Width="0" />
@@ -118,292 +519,482 @@
             <Border Grid.Column="2" Background="{StaticResource SongBrush}" />
           </Grid>
           <Canvas Name="FumbleMarks" IsHitTestVisible="False" />
+          <Ellipse Name="SeekHead" Width="13" Height="13" HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False" Fill="{StaticResource TextBrush}" />
         </Grid>
         <StackPanel Name="Details">
-          <StackPanel Name="Legend" Orientation="Horizontal" Visibility="Collapsed">
-            <TextBlock Name="WarmUpLegend" Text="● Warm-up" FontSize="11" Margin="0,0,10,0" Foreground="{StaticResource WarmUpBrush}" />
-            <TextBlock Name="PracticeLegend" Text="● Practice" FontSize="11" Margin="0,0,10,0" Foreground="{StaticResource PracticeBrush}" />
-            <TextBlock Text="● Song" FontSize="11" Margin="0,0,10,0" Foreground="{StaticResource SongBrush}" />
-            <TextBlock Name="FumbleLegend" Text="| Fumble" FontSize="11" Foreground="{StaticResource FumbleBrush}" />
-          </StackPanel>
-          <DockPanel Margin="0,4,0,0">
-            <TextBlock Name="TimeText" DockPanel.Dock="Right" VerticalAlignment="Center" />
-            <StackPanel Orientation="Horizontal">
-              <Button Style="{StaticResource Icon}" Content="" ToolTip="Previous song" AutomationProperties.Name="Previous song" Click="Previous_Click" />
-              <Button Name="PlayButton" Style="{StaticResource Icon}" Content="" Background="#2F6FED" ToolTip="Play or pause (F1)" AutomationProperties.Name="Play or pause" Click="Play_Click" />
-              <Button Style="{StaticResource Icon}" Content="" ToolTip="Stop (F4)" AutomationProperties.Name="Stop" Click="Stop_Click" />
-              <Button Style="{StaticResource Icon}" Content="" ToolTip="Next song" AutomationProperties.Name="Next song" Click="Next_Click" />
+          <StackPanel Name="Legend" Orientation="Horizontal" Margin="0,3,0,0" Visibility="Collapsed">
+            <StackPanel Name="WarmUpLegend" Orientation="Horizontal" Margin="0,0,14,0">
+              <Border Width="8" Height="8" CornerRadius="2" Margin="0,1,5,0" Background="{StaticResource WarmUpBrush}" />
+              <TextBlock Text="Warm-up" FontSize="12" Foreground="{StaticResource QuietBrush}" />
             </StackPanel>
+            <StackPanel Name="PracticeLegend" Orientation="Horizontal" Margin="0,0,14,0">
+              <Border Width="8" Height="8" CornerRadius="2" Margin="0,1,5,0" Background="{StaticResource PracticeBrush}" />
+              <TextBlock Text="Practice" FontSize="12" Foreground="{StaticResource QuietBrush}" />
+            </StackPanel>
+            <StackPanel Name="SongLegend" Orientation="Horizontal" Margin="0,0,14,0">
+              <Border Width="8" Height="8" CornerRadius="2" Margin="0,1,5,0" Background="{StaticResource SongBrush}" />
+              <TextBlock Text="Song" FontSize="12" Foreground="{StaticResource QuietBrush}" />
+            </StackPanel>
+            <StackPanel Name="FumbleLegend" Orientation="Horizontal" Margin="0,0,14,0">
+              <Border Width="8" Height="8" CornerRadius="2" Margin="0,1,5,0" Background="{StaticResource FumbleBrush}" />
+              <TextBlock Text="Fumble" FontSize="12" Foreground="{StaticResource QuietBrush}" />
+            </StackPanel>
+          </StackPanel>
+          <DockPanel Margin="0,8,0,0">
+            <Button Style="{StaticResource Flat}" Width="40" Height="40" Padding="0" Margin="0,0,6,0" ToolTip="Previous song" AutomationProperties.Name="Previous song" Click="Previous_Click">
+              <local:Glyph Data="{StaticResource Icon.prev}" />
+            </Button>
+            <Button Style="{StaticResource Flat}" Width="40" Height="40" Padding="0" Margin="0,0,6,0" ToolTip="Back 10 seconds (F2)" AutomationProperties.Name="Back 10 seconds" Click="Back_Click">
+              <StackPanel>
+                <TextBlock Text="−10" FontSize="12" HorizontalAlignment="Center" />
+                <TextBlock Text="F2" FontSize="11" Foreground="{StaticResource QuietBrush}" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource Flat}" Width="40" Height="40" Padding="0" Margin="6,0,0,0" DockPanel.Dock="Right" ToolTip="Stop (F4)" AutomationProperties.Name="Stop" Click="Stop_Click">
+              <StackPanel>
+                <local:Glyph Data="{StaticResource Icon.stop}" Width="13" Height="13" Margin="0,1,0,1" />
+                <TextBlock Text="F4" FontSize="11" Foreground="{StaticResource QuietBrush}" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource Flat}" Width="40" Height="40" Padding="0" Margin="6,0,0,0" DockPanel.Dock="Right" ToolTip="Next song" AutomationProperties.Name="Next song" Click="Next_Click">
+              <local:Glyph Data="{StaticResource Icon.next}" />
+            </Button>
+            <Button Style="{StaticResource Flat}" Width="40" Height="40" Padding="0" Margin="6,0,0,0" DockPanel.Dock="Right" ToolTip="Forward 10 seconds (F3)" AutomationProperties.Name="Forward 10 seconds" Click="Forward_Click">
+              <StackPanel>
+                <TextBlock Text="+10" FontSize="12" HorizontalAlignment="Center" />
+                <TextBlock Text="F3" FontSize="11" Foreground="{StaticResource QuietBrush}" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Name="PlayButton" Style="{StaticResource Start}" Click="Play_Click" />
           </DockPanel>
-          <UniformGrid Rows="1" Margin="0,8,-4,0">
-            <ToggleButton Name="SongsTab" Style="{StaticResource Flat}" Content="Songs" Click="Tab_Click" />
-            <ToggleButton Name="TracksTab" Style="{StaticResource Flat}" Content="Tracks" Click="Tab_Click" />
-            <ToggleButton Name="SettingsTab" Style="{StaticResource Flat}" Content="Settings" Click="Tab_Click" />
-            <ToggleButton Name="LogTab" Style="{StaticResource Flat}" Content="Log" Click="Tab_Click" />
-          </UniformGrid>
-          <DockPanel Name="SongsPanel" Height="300" Margin="0,8,0,0" Visibility="Collapsed">
-            <DockPanel Dock="Top" Margin="0,0,0,6">
-              <ToggleButton Name="FavoritesButton" DockPanel.Dock="Right" Style="{StaticResource Flat}" Content="★" Margin="6,0,0,0" ToolTip="Only favorites" AutomationProperties.Name="Only favorites" Click="Favorites_Click" />
+          <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Margin="0,8,0,10">
+            <StackPanel Orientation="Horizontal">
+              <ToggleButton Name="SongsTab" Style="{StaticResource Tab}" Content="Songs" Click="Tab_Click" />
+              <ToggleButton Name="TracksTab" Style="{StaticResource Tab}" Content="Tracks" Click="Tab_Click" />
+              <ToggleButton Name="FeelTab" Style="{StaticResource Tab}" Content="Feel" Click="Tab_Click" />
+              <ToggleButton Name="TuningTab" Style="{StaticResource Tab}" Content="Tuning" Click="Tab_Click" />
+            </StackPanel>
+          </Border>
+          <StackPanel Name="SongsPanel">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Style="{StaticResource Flat}" Width="36" Height="34" Padding="0" Margin="6,0,0,0" ToolTip="Choose song folder" AutomationProperties.Name="Choose song folder" Click="Folder_Click">
+                <local:Glyph Data="{StaticResource Icon.folder}" />
+              </Button>
+              <ToggleButton Name="FavoritesButton" DockPanel.Dock="Right" Style="{StaticResource Flat}" Width="36" Height="34" Padding="0" Margin="6,0,0,0" ToolTip="Only favorites" AutomationProperties.Name="Only favorites" Click="Favorites_Click">
+                <local:Glyph Data="{StaticResource Icon.star}" />
+              </ToggleButton>
               <Grid>
-                <TextBox Name="SearchBox" AutomationProperties.Name="Search songs" TextChanged="SearchBox_TextChanged" PreviewMouseLeftButtonDown="SearchBox_MouseDown" PreviewKeyDown="SearchBox_KeyDown" />
-                <TextBlock Name="SearchHint" Text="Search songs" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="#A9ABB5" IsHitTestVisible="False" />
+                <TextBox Name="SearchBox" AutomationProperties.Name="Search songs" Height="34" Padding="0" Foreground="{StaticResource TextBrush}" CaretBrush="{StaticResource TextBrush}" TextChanged="SearchBox_TextChanged" PreviewMouseLeftButtonDown="SearchBox_MouseDown" PreviewKeyDown="SearchBox_KeyDown">
+                  <TextBox.Template>
+                    <ControlTemplate TargetType="{x:Type TextBox}">
+                      <Border Name="Frame" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="7" Padding="8,0">
+                        <ScrollViewer Name="PART_ContentHost" Margin="0" Padding="0" VerticalAlignment="Center" />
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                          <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource TextBrush}" />
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </TextBox.Template>
+                </TextBox>
+                <TextBlock Name="SearchHint" Text="Search songs" Margin="11,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource QuietBrush}" IsHitTestVisible="False" />
               </Grid>
             </DockPanel>
-            <StackPanel Name="EmptyPanel" DockPanel.Dock="Top" Visibility="Collapsed">
-              <TextBlock Text="No songs yet. Choose the folder that has your .mid files." TextWrapping="Wrap" Margin="0,4,0,8" />
-              <Button Style="{StaticResource Flat}" Content="Choose folder…" HorizontalAlignment="Left" Click="Folder_Click" />
-            </StackPanel>
-            <ItemsControl Name="SongItems" Focusable="False" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
-              <Control.Template>
-                <ControlTemplate TargetType="{x:Type ItemsControl}">
-                  <ScrollViewer CanContentScroll="True" Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <ItemsPresenter />
-                  </ScrollViewer>
-                </ControlTemplate>
-              </Control.Template>
-              <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                  <VirtualizingStackPanel />
-                </ItemsPanelTemplate>
-              </ItemsControl.ItemsPanel>
-              <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                  <DockPanel Margin="0,0,14,2">
-                    <Button DockPanel.Dock="Right" Style="{StaticResource Flat}" Background="#00FFFFFF" Margin="0" ToolTip="Favorite" Content="{Binding Star}" Click="Star_Click" />
-                    <Button Name="SongButton" Style="{StaticResource Flat}" Background="#00FFFFFF" Margin="0" ToolTip="{Binding Title}" Click="Song_Click">
-                      <TextBlock TextTrimming="CharacterEllipsis" Width="276" Text="{Binding Title}" />
-                    </Button>
-                  </DockPanel>
-                  <DataTemplate.Triggers>
-                    <DataTrigger Value="True" Binding="{Binding IsCurrent}">
-                      <Setter TargetName="SongButton" Property="Control.FontWeight" Value="Bold" />
-                      <Setter TargetName="SongButton" Property="FrameworkElement.Tag" Value="current" />
-                    </DataTrigger>
-                  </DataTemplate.Triggers>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </DockPanel>
-          <ScrollViewer Name="TracksPanel" Height="300" Margin="0,8,0,0" Visibility="Collapsed" Focusable="False" VerticalScrollBarVisibility="Auto">
-            <ItemsControl Name="TrackList" Focusable="False" Margin="0,0,14,0">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                  <Grid Name="Row" Margin="0,2">
-                    <Grid.ColumnDefinitions>
-                      <ColumnDefinition Width="*" />
-                      <ColumnDefinition Width="Auto" />
-                      <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Instrument}">
-                      <Run Text="{Binding Name, Mode=OneWay}" /> <Run Foreground="#A9ABB5" Text="{Binding Instrument, Mode=OneWay}" /></TextBlock>
-                    <ToggleButton Grid.Column="1" Style="{StaticResource Flat}" Content="Mute" Height="24" Margin="8,0,4,0" IsChecked="{Binding IsMuted}" Click="Track_Click" />
-                    <ToggleButton Grid.Column="2" Style="{StaticResource Flat}" Content="Solo" Height="24" Margin="0" IsChecked="{Binding IsSoloed}" Click="Track_Click" />
-                  </Grid>
-                  <DataTemplate.Triggers>
-                    <DataTrigger Value="False" Binding="{Binding IsAudible}">
-                      <Setter TargetName="Row" Property="UIElement.Opacity" Value="0.55" />
-                    </DataTrigger>
-                  </DataTemplate.Triggers>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </ScrollViewer>
-          <ScrollViewer Name="SettingsPanel" Height="300" Margin="0,8,0,0" Visibility="Collapsed" Focusable="False" VerticalScrollBarVisibility="Auto">
-            <StackPanel Margin="0,0,14,0">
-              <DockPanel Margin="0,0,0,6">
-                <TextBlock Text="Speed" Width="80" VerticalAlignment="Center" />
-                <Button Style="{StaticResource Flat}" Content="−" AutomationProperties.Name="Slower" Click="Slower_Click" />
-                <Button Style="{StaticResource Flat}" Content="+" AutomationProperties.Name="Faster" Click="Faster_Click" />
-                <TextBlock Name="SpeedText" VerticalAlignment="Center" Margin="4,0,0,0" />
-              </DockPanel>
-              <DockPanel Margin="0,0,0,4">
-                <TextBlock Text="Transpose" Width="80" VerticalAlignment="Center" />
-                <Button Style="{StaticResource Flat}" Content="−" AutomationProperties.Name="Transpose down" Click="Lower_Click" />
-                <Button Style="{StaticResource Flat}" Content="+" AutomationProperties.Name="Transpose up" Click="Higher_Click" />
-                <Button Style="{StaticResource Flat}" Content="Best fit" Click="BestFit_Click" />
-                <TextBlock Name="TransposeText" VerticalAlignment="Center" Margin="4,0,0,0" />
-              </DockPanel>
-              <TextBlock Name="RangeText" Foreground="#C3C5CE" TextWrapping="Wrap" Margin="0,0,0,6" />
-              <TextBlock Text="Character" Margin="0,4,0,4" />
-              <UniformGrid Rows="1" Margin="0,0,-4,8">
-                <ToggleButton Name="CharOff" Style="{StaticResource Flat}" Content="Off" ToolTip="Exactly as written, no acting" Click="Character_Click" />
-                <ToggleButton Name="CharSkilled" Style="{StaticResource Flat}" Content="Skilled" ToolTip="Natural feel with a warm-up" Click="Character_Click" />
-                <ToggleButton Name="CharCasual" Style="{StaticResource Flat}" Content="Casual" ToolTip="Natural feel, warm-up and fumbles" Click="Character_Click" />
-                <ToggleButton Name="CharLearning" Style="{StaticResource Flat}" Content="Learning" ToolTip="Sloppy feel, practice and fumbles" Click="Character_Click" />
-              </UniformGrid>
-              <TextBlock Text="Human feel" Margin="0,0,0,4" />
-              <UniformGrid Rows="1" Margin="0,0,-4,8">
-                <ToggleButton Name="HumanOff" Style="{StaticResource Flat}" Content="Off" ToolTip="Exactly as written" Click="Human_Click" />
-                <ToggleButton Name="HumanLight" Style="{StaticResource Flat}" Content="Light" ToolTip="Small timing changes, no mistakes" Click="Human_Click" />
-                <ToggleButton Name="HumanNatural" Style="{StaticResource Flat}" Content="Natural" ToolTip="Looser timing and a rare slip" Click="Human_Click" />
-                <ToggleButton Name="HumanSloppy" Style="{StaticResource Flat}" Content="Sloppy" ToolTip="Clearly uneven, with mistakes" Click="Human_Click" />
-              </UniformGrid>
-              <TextBlock Text="Act" Margin="0,0,0,4" />
-              <UniformGrid Rows="1" Margin="0,0,-4,8">
-                <ToggleButton Name="ActWarmUp" Style="{StaticResource Flat}" Content="Warm-up" ToolTip="A scale or a few chords before the song" Click="Act_Click" />
-                <ToggleButton Name="ActFumble" Style="{StaticResource Flat}" Content="Fumble" ToolTip="About once a minute: a wrong chord, a pause, then the bar again" Click="Act_Click" />
-                <ToggleButton Name="ActPractice" Style="{StaticResource Flat}" Content="Practice" ToolTip="Tries one of the busiest spots, breaks off, plays it through, then the whole song" Click="Act_Click" />
-              </UniformGrid>
-              <CheckBox Name="Use88" Style="{StaticResource Option}" Content="88 keys (uses Ctrl)" />
-              <CheckBox Name="FoldNotes" Style="{StaticResource Option}" Content="Move notes that don't fit" />
-              <CheckBox Name="UsePedal" Style="{StaticResource Option}" Content="Sustain pedal (Space)" />
-              <CheckBox Name="SkipDrums" Style="{StaticResource Option}" Content="Skip drums" />
-              <CheckBox Name="AutoNext" Style="{StaticResource Option}" Content="Play the next song" />
-              <CheckBox Name="Shuffle" Style="{StaticResource Option}" Content="Shuffle" />
-              <CheckBox Name="RobloxOnly" Style="{StaticResource Option}" Content="Only play into Roblox" />
-              <CheckBox Name="CheckUpdates" Style="{StaticResource Option}" Content="Look for updates when it opens" />
-              <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                <Button Style="{StaticResource Flat}" Content="Choose folder…" Click="Folder_Click" />
-                <Button Style="{StaticResource Flat}" Content="Reset song" ToolTip="Clears the tracks, transpose and speed saved for this song" Click="ResetSong_Click" />
-                <Button Style="{StaticResource Flat}" Content="Open full window" Click="FullWindow_Click" />
+            <Grid Height="172" Margin="0,8,0,8">
+              <StackPanel Name="EmptyPanel" Visibility="Collapsed">
+                <TextBlock Text="No songs yet. Choose the folder that has your .mid files." TextWrapping="Wrap" Margin="0,4,0,8" />
+                <Button Style="{StaticResource Main}" Content="Choose folder…" HorizontalAlignment="Left" Click="Folder_Click" />
               </StackPanel>
-            </StackPanel>
-          </ScrollViewer>
-          <DockPanel Name="LogPanel" Height="300" Margin="0,8,0,0" Visibility="Collapsed">
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
-              <Button Style="{StaticResource Flat}" Content="Copy" Click="CopyLog_Click" />
-              <Button Style="{StaticResource Flat}" Content="Clear" Click="ClearLog_Click" />
-              <TextBlock Text="Newest first" Foreground="#A9ABB5" VerticalAlignment="Center" Margin="4,0,0,0" />
-            </StackPanel>
-            <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto">
-              <ItemsControl Name="LogItems" Focusable="False" Margin="0,0,14,0">
+              <TextBlock Name="NoMatch" Text="No song matches. Clear the search or turn off favorites." TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{StaticResource QuietBrush}" Visibility="Collapsed" />
+              <ItemsControl Name="SongItems" Focusable="False" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+                <Control.Template>
+                  <ControlTemplate TargetType="{x:Type ItemsControl}">
+                    <ScrollViewer CanContentScroll="True" Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                      <ItemsPresenter />
+                    </ScrollViewer>
+                  </ControlTemplate>
+                </Control.Template>
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <VirtualizingStackPanel />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                   <DataTemplate>
-                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,4" Text="{Binding Mode=OneWay}" />
+                    <Border Name="Row" CornerRadius="7" Margin="0,0,4,1" Background="Transparent">
+                      <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Width="36" Padding="0" ToolTip="Favorite" AutomationProperties.Name="Favorite" Click="Star_Click">
+                          <local:Glyph x:Name="Star" Data="{StaticResource Icon.star}" Width="16" Height="16" />
+                        </Button>
+                        <Button Name="SongButton" Height="33" Focusable="False" Foreground="{StaticResource TextBrush}" ToolTip="{Binding Title}" Click="Song_Click">
+                          <Button.Template>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                              <Border Background="Transparent" Padding="10,0">
+                                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                              </Border>
+                            </ControlTemplate>
+                          </Button.Template>
+                        </Button>
+                      </DockPanel>
+                    </Border>
+                    <DataTemplate.Triggers>
+                      <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Row" Property="Background" Value="{StaticResource SurfaceBrush}" />
+                      </Trigger>
+                      <DataTrigger Value="True" Binding="{Binding IsCurrent}">
+                        <Setter TargetName="Row" Property="Background" Value="{StaticResource RaisedBrush}" />
+                        <Setter TargetName="SongButton" Property="FontWeight" Value="SemiBold" />
+                      </DataTrigger>
+                      <DataTrigger Value="True" Binding="{Binding IsFavorite}">
+                        <Setter TargetName="Star" Property="Filled" Value="True" />
+                        <Setter TargetName="Star" Property="Foreground" Value="{StaticResource WarmUpBrush}" />
+                      </DataTrigger>
+                    </DataTemplate.Triggers>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
+            <UniformGrid Rows="1" Margin="0,0,-6,0">
+              <ToggleButton Name="AutoNext" Style="{StaticResource Check}" Content="Play next song" Margin="0,0,6,0" Click="Option_Click" />
+              <ToggleButton Name="Shuffle" Style="{StaticResource Check}" Content="Shuffle" Margin="0,0,6,0" Click="Option_Click" />
+            </UniformGrid>
+          </StackPanel>
+          <StackPanel Name="TracksPanel">
+            <TextBlock Name="NoTracks" Text="Pick a song to see its tracks." Foreground="{StaticResource QuietBrush}" />
+            <ScrollViewer MaxHeight="250" Focusable="False" VerticalScrollBarVisibility="Auto">
+              <ItemsControl Name="TrackList" Focusable="False" Margin="0,0,6,0">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <DockPanel Name="Row" Height="42">
+                      <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Flat}" Content="Solo" Margin="6,0,0,0" IsChecked="{Binding IsSoloed}" Click="Track_Click" />
+                      <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Flat}" Content="Mute" Margin="6,0,0,0" IsChecked="{Binding IsMuted}" Click="Track_Click" />
+                      <StackPanel Name="Words" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Instrument}" FontSize="12" Foreground="{StaticResource QuietBrush}" TextTrimming="CharacterEllipsis" />
+                      </StackPanel>
+                    </DockPanel>
+                    <DataTemplate.Triggers>
+                      <DataTrigger Value="False" Binding="{Binding IsAudible}">
+                        <Setter TargetName="Words" Property="Opacity" Value="0.6" />
+                      </DataTrigger>
+                    </DataTemplate.Triggers>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
             </ScrollViewer>
-          </DockPanel>
-          <TextBlock Name="StatusText" Margin="0,8,0,0" Foreground="#C3C5CE" TextWrapping="Wrap" />
+            <Button Style="{StaticResource Flat}" Content="Reset this song" HorizontalAlignment="Left" Margin="0,8,0,0" ToolTip="Clears the tracks, transpose and speed saved for this song" Click="ResetSong_Click" />
+          </StackPanel>
+          <StackPanel Name="FeelPanel">
+            <UniformGrid Columns="2" Margin="0,0,-6,4">
+              <ToggleButton Name="CharOff" Style="{StaticResource Card}" Margin="0,0,6,6" Click="Character_Click">
+                <StackPanel>
+                  <TextBlock Text="Off" FontWeight="SemiBold" />
+                  <TextBlock Text="Exactly as written, no acting" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
+                </StackPanel>
+              </ToggleButton>
+              <ToggleButton Name="CharSkilled" Style="{StaticResource Card}" Margin="0,0,6,6" Click="Character_Click">
+                <StackPanel>
+                  <TextBlock Text="Skilled" FontWeight="SemiBold" />
+                  <TextBlock Text="Natural feel with a warm-up" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
+                </StackPanel>
+              </ToggleButton>
+              <ToggleButton Name="CharCasual" Style="{StaticResource Card}" Margin="0,0,6,6" Click="Character_Click">
+                <StackPanel>
+                  <TextBlock Text="Casual" FontWeight="SemiBold" />
+                  <TextBlock Text="Natural feel, warm-up and fumbles" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
+                </StackPanel>
+              </ToggleButton>
+              <ToggleButton Name="CharLearning" Style="{StaticResource Card}" Margin="0,0,6,6" Click="Character_Click">
+                <StackPanel>
+                  <TextBlock Text="Learning" FontWeight="SemiBold" />
+                  <TextBlock Text="Sloppy feel, practice and fumbles" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
+                </StackPanel>
+              </ToggleButton>
+            </UniformGrid>
+            <TextBlock Margin="0,2,0,6">
+              <Run Text="Timing" FontWeight="SemiBold" />
+              <Run Name="HumanText" Foreground="{StaticResource QuietBrush}" />
+            </TextBlock>
+            <Border Margin="0,0,0,6" Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="2">
+              <UniformGrid Rows="1">
+                <ToggleButton Name="HumanOff" Style="{StaticResource Segment}" Content="Off" Click="Human_Click" />
+                <ToggleButton Name="HumanLight" Style="{StaticResource Segment}" Content="Light" Click="Human_Click" />
+                <ToggleButton Name="HumanNatural" Style="{StaticResource Segment}" Content="Natural" Click="Human_Click" />
+                <ToggleButton Name="HumanSloppy" Style="{StaticResource Segment}" Content="Sloppy" Click="Human_Click" />
+              </UniformGrid>
+            </Border>
+            <CheckBox Name="ActWarmUp" Style="{StaticResource Switch}" ToolTip="A scale or a few chords before the song" AutomationProperties.Name="Warm-up before the song" Click="Act_Click">
+              <DockPanel>
+                <TextBlock Text="Warm-up before the song" VerticalAlignment="Center" />
+              </DockPanel>
+            </CheckBox>
+            <CheckBox Name="ActFumble" Style="{StaticResource Switch}" ToolTip="A wrong chord, a pause, then the bar again" AutomationProperties.Name="Fumble about once a minute" Click="Act_Click">
+              <DockPanel>
+                <TextBlock Text="Fumble about once a minute" VerticalAlignment="Center" />
+              </DockPanel>
+            </CheckBox>
+            <CheckBox Name="ActPractice" Style="{StaticResource Switch}" ToolTip="Tries one of the busiest spots, breaks off, plays it through, then the whole song" AutomationProperties.Name="Practice a hard spot first" Click="Act_Click">
+              <DockPanel>
+                <TextBlock Text="Practice a hard spot first" VerticalAlignment="Center" />
+              </DockPanel>
+            </CheckBox>
+          </StackPanel>
+          <StackPanel Name="TuningPanel">
+            <DockPanel Margin="0,0,0,8">
+              <Button DockPanel.Dock="Right" Style="{StaticResource Flat}" Width="34" Padding="0" FontSize="17" Margin="6,0,0,0" Content="+" AutomationProperties.Name="Faster" Click="Faster_Click" />
+              <Button DockPanel.Dock="Right" Style="{StaticResource Flat}" Width="34" Padding="0" FontSize="17" Margin="6,0,0,0" Content="−" AutomationProperties.Name="Slower" Click="Slower_Click" />
+              <TextBlock Name="SpeedText" VerticalAlignment="Center" />
+            </DockPanel>
+            <DockPanel Margin="0,0,0,6">
+              <Button DockPanel.Dock="Right" Style="{StaticResource Flat}" Width="34" Padding="0" FontSize="17" Margin="6,0,0,0" Content="+" AutomationProperties.Name="Transpose up" Click="Higher_Click" />
+              <TextBlock Name="TransposeText" DockPanel.Dock="Right" Width="34" TextAlignment="Center" FontWeight="SemiBold" VerticalAlignment="Center" Margin="6,0,0,0" />
+              <Button DockPanel.Dock="Right" Style="{StaticResource Flat}" Width="34" Padding="0" FontSize="17" Margin="6,0,0,0" Content="−" AutomationProperties.Name="Transpose down" Click="Lower_Click" />
+              <Button DockPanel.Dock="Right" Style="{StaticResource Flat}" Content="Best fit" ToolTip="Smallest shift that fits the most notes" Click="BestFit_Click" />
+              <TextBlock Text="Transpose" VerticalAlignment="Center" />
+            </DockPanel>
+            <TextBlock Name="RangeText" Foreground="{StaticResource QuietBrush}" TextWrapping="Wrap" Margin="0,0,0,8" />
+            <DockPanel Margin="0,0,0,4">
+              <Border DockPanel.Dock="Right" Width="176" Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="2">
+                <UniformGrid Rows="1">
+                  <ToggleButton Name="Keys61" Style="{StaticResource Segment}" Content="61 keys" Click="Size_Click" />
+                  <ToggleButton Name="Keys88" Style="{StaticResource Segment}" Content="88 keys" ToolTip="Only for pianos that support Ctrl for the lowest and highest notes" Click="Size_Click" />
+                </UniformGrid>
+              </Border>
+              <TextBlock Text="Piano size" VerticalAlignment="Center" />
+            </DockPanel>
+            <CheckBox Name="FoldNotes" Style="{StaticResource Switch}" ToolTip="Plays them in the nearest octave that fits. Off: they are skipped" AutomationProperties.Name="Move notes that don't fit" Click="Option_Click">
+              <DockPanel>
+                <TextBlock Text="Move notes that don't fit" VerticalAlignment="Center" />
+              </DockPanel>
+            </CheckBox>
+            <CheckBox Name="UsePedal" Style="{StaticResource Switch}" AutomationProperties.Name="Sustain pedal" Click="Option_Click">
+              <DockPanel>
+                <ContentControl DockPanel.Dock="Right" Margin="0,0,10,0" Style="{StaticResource Cap}" Content="Space" />
+                <TextBlock Text="Sustain pedal" VerticalAlignment="Center" />
+              </DockPanel>
+            </CheckBox>
+            <CheckBox Name="SkipDrums" Style="{StaticResource Switch}" AutomationProperties.Name="Skip drums" Click="Option_Click">
+              <DockPanel>
+                <TextBlock Text="Skip drums" VerticalAlignment="Center" />
+              </DockPanel>
+            </CheckBox>
+          </StackPanel>
         </StackPanel>
       </StackPanel>
-      <StackPanel Name="BladeView" Margin="0,10,0,0" Visibility="Collapsed">
-        <TextBlock Name="BladeTitle" Text="Off" FontSize="18" FontWeight="SemiBold" />
-        <TextBlock Name="BladeHint" Foreground="#C3C5CE" TextWrapping="Wrap" Margin="0,0,0,8" />
-        <Button Name="BladeStart" Style="{StaticResource Flat}" Content="Start (F1)" Background="#2F6FED" Height="34" Margin="0,0,0,12" Click="BladeStart_Click" />
-        <DockPanel Margin="0,0,0,6" ToolTip="A random high or wide curve: flick, parry, turn back" Background="#00FFFFFF">
-          <TextBlock Name="BladeCurveKey" DockPanel.Dock="Right" FontWeight="SemiBold" />
-          <TextBlock Text="Delay curve" Foreground="#C3C5CE" />
+      <StackPanel Name="BladeView" Visibility="Collapsed">
+        <DockPanel Background="Transparent" Cursor="SizeAll" MouseLeftButtonDown="Header_MouseDown" Margin="0,10,0,0">
+          <StackPanel>
+            <TextBlock Text="Blade Ball" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+            <DockPanel>
+              <Ellipse Name="BladeDot" Width="8" Height="8" Margin="0,7,7,0" VerticalAlignment="Top" Fill="{StaticResource QuietBrush}" />
+              <TextBlock TextWrapping="Wrap">
+                <Run Name="BladeState" FontWeight="SemiBold" Foreground="{StaticResource QuietBrush}" />
+                <Run Name="BladeHint" Foreground="{StaticResource QuietBrush}" />
+              </TextBlock>
+            </DockPanel>
+          </StackPanel>
         </DockPanel>
-        <DockPanel Margin="0,0,0,6" ToolTip="A short, low flick for the fastest ball" Background="#00FFFFFF">
-          <TextBlock Name="BladeFastKey" DockPanel.Dock="Right" FontWeight="SemiBold" />
-          <TextBlock Text="Fast curve" Foreground="#C3C5CE" />
-        </DockPanel>
-        <DockPanel Margin="0,0,0,6" ToolTip="Repeats the parry while you hold it" Background="#00FFFFFF">
-          <TextBlock Name="BladeClashKey" DockPanel.Dock="Right" FontWeight="SemiBold" />
-          <TextBlock Text="Clash" Foreground="#C3C5CE" />
-        </DockPanel>
-        <DockPanel Margin="0,0,0,6" ToolTip="Use it before menus or the chat" Background="#00FFFFFF">
-          <TextBlock Name="BladePauseKey" DockPanel.Dock="Right" FontWeight="SemiBold" />
-          <TextBlock Text="Start or stop" Foreground="#C3C5CE" />
-        </DockPanel>
-        <DockPanel Margin="0,0,0,6" ToolTip="What the macro presses. Must match the game" Background="#00FFFFFF">
-          <TextBlock Name="BladeParryKey" DockPanel.Dock="Right" FontWeight="SemiBold" />
-          <TextBlock Text="Parry key" Foreground="#C3C5CE" />
-        </DockPanel>
-        <Button Style="{StaticResource Flat}" Content="Edit settings" HorizontalAlignment="Left" Margin="0,4,0,0" ToolTip="Opens config.json: buttons, angles and timing. Changes count from the next Start" Click="BladeEdit_Click" />
-        <TextBlock Name="BladeMessage" Margin="0,8,0,0" Foreground="{StaticResource WarmUpBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
+        <Button Name="BladeStart" Margin="0,10,0,0" Style="{StaticResource Start}" Click="BladeStart_Click" />
+        <TextBlock Name="BladeMessage" Margin="0,8,0,0" FontWeight="Medium" Foreground="{StaticResource WarmUpBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
+        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Margin="0,8,0,10">
+          <StackPanel Orientation="Horizontal">
+            <ToggleButton Name="MovesTab" Style="{StaticResource Tab}" Content="Moves" Click="Tab_Click" />
+            <ToggleButton Name="ButtonsTab" Style="{StaticResource Tab}" Content="Buttons" Click="Tab_Click" />
+          </StackPanel>
+        </Border>
+        <StackPanel Name="MovesPanel">
+          <ToggleButton Name="MoveCurve" Style="{StaticResource Card}" Margin="0,0,0,4" Click="Move_Click">
+            <DockPanel>
+              <ContentControl Name="BladeCurveKey" DockPanel.Dock="Right" Style="{StaticResource Cap}" Content="" />
+              <StackPanel>
+                <TextBlock Text="Delay curve" FontWeight="SemiBold" />
+                <TextBlock Text="High or wide flick, parry, turn back" FontSize="12" Foreground="{StaticResource QuietBrush}" />
+              </StackPanel>
+            </DockPanel>
+          </ToggleButton>
+          <ToggleButton Name="MoveFast" Style="{StaticResource Card}" Margin="0,0,0,4" Click="Move_Click">
+            <DockPanel>
+              <ContentControl Name="BladeFastKey" DockPanel.Dock="Right" Style="{StaticResource Cap}" Content="" />
+              <StackPanel>
+                <TextBlock Text="Fast curve" FontWeight="SemiBold" />
+                <TextBlock Text="Short, low flick for the fastest ball" FontSize="12" Foreground="{StaticResource QuietBrush}" />
+              </StackPanel>
+            </DockPanel>
+          </ToggleButton>
+          <ToggleButton Name="MoveClash" Style="{StaticResource Card}" Margin="0,0,0,4" Click="Move_Click">
+            <DockPanel>
+              <ContentControl Name="BladeClashKey" DockPanel.Dock="Right" Style="{StaticResource Cap}" Content="" />
+              <StackPanel>
+                <TextBlock Text="Clash" FontWeight="SemiBold" />
+                <TextBlock Text="Repeats the parry while you hold it" FontSize="12" Foreground="{StaticResource QuietBrush}" />
+              </StackPanel>
+            </DockPanel>
+          </ToggleButton>
+          <StackPanel Name="AnglesPanel" Margin="0,8,0,0">
+            <DockPanel>
+              <TextBlock Name="AngleCount" DockPanel.Dock="Right" Foreground="{StaticResource QuietBrush}" />
+              <TextBlock Text="Angles it can pick" FontWeight="SemiBold" />
+            </DockPanel>
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Margin="0,8,0,8">
+              <Canvas Name="AngleMap" Height="112" SizeChanged="AngleMap_SizeChanged" />
+            </Border>
+            <WrapPanel Name="AngleButtons" Margin="0,0,-6,-6" />
+          </StackPanel>
+          <StackPanel Name="ClashPanel" Margin="0,8,0,0">
+            <TextBlock Text="Time between parries" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <DockPanel Name="ClashMinRow" Margin="0,2">
+              <TextBlock Name="ClashMinName" Text="Shortest" Width="98" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}" />
+              <TextBlock Name="ClashMinValue" DockPanel.Dock="Right" Width="56" TextAlignment="Right" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <Slider Name="ClashMinSlider" Style="{StaticResource Level}" Minimum="30" Maximum="120" AutomationProperties.Name="Shortest" ValueChanged="Clash_Changed" />
+            </DockPanel>
+            <DockPanel Name="ClashMaxRow" Margin="0,2">
+              <TextBlock Name="ClashMaxName" Text="Longest" Width="98" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}" />
+              <TextBlock Name="ClashMaxValue" DockPanel.Dock="Right" Width="56" TextAlignment="Right" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <Slider Name="ClashMaxSlider" Style="{StaticResource Level}" Minimum="30" Maximum="120" AutomationProperties.Name="Longest" ValueChanged="Clash_Changed" />
+            </DockPanel>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Name="ButtonsPanel">
+          <StackPanel Name="BindRows" />
+          <TextBlock Text="The parry key must match the one in the game." Foreground="{StaticResource QuietBrush}" TextWrapping="Wrap" Margin="0,4,0,8" />
+          <Button Style="{StaticResource Flat}" Content="Open the full settings file" HorizontalAlignment="Left" ToolTip="All angles and timing. Changes made there count from the next Start" Click="BladeEdit_Click" />
+        </StackPanel>
       </StackPanel>
-      <StackPanel Name="RhythmView" Margin="0,10,0,0" Visibility="Collapsed">
-        <DockPanel>
-          <StackPanel DockPanel.Dock="Right">
-            <TextBlock Name="RhythmAccuracy" FontSize="22" FontWeight="SemiBold" TextAlignment="Right" />
-            <TextBlock Name="RhythmAccuracyName" FontSize="11" Foreground="#A9ABB5" TextAlignment="Right" />
+      <StackPanel Name="RhythmView" Visibility="Collapsed">
+        <DockPanel Background="Transparent" Cursor="SizeAll" MouseLeftButtonDown="Header_MouseDown" Margin="0,10,0,0">
+          <StackPanel DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Bottom">
+            <TextBlock Name="RhythmAccuracy" FontSize="32" FontWeight="SemiBold" TextAlignment="Right" />
+            <TextBlock Name="RhythmAccuracyName" FontSize="12" Foreground="{StaticResource QuietBrush}" TextAlignment="Right" Margin="0,-5,0,0" />
           </StackPanel>
           <StackPanel>
-            <TextBlock Name="RhythmTitle" Text="Starting…" FontSize="18" FontWeight="SemiBold" />
-            <TextBlock Name="RhythmHint" Foreground="#C3C5CE" TextWrapping="Wrap" />
-            <TextBlock Name="RhythmBoard" FontSize="11" Foreground="#A9ABB5" />
+            <TextBlock Text="Rhythm" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+            <DockPanel>
+              <Ellipse Name="RhythmDot" Width="8" Height="8" Margin="0,7,7,0" VerticalAlignment="Top" Fill="{StaticResource QuietBrush}" />
+              <TextBlock TextWrapping="Wrap">
+                <Run Name="RhythmState" FontWeight="SemiBold" Foreground="{StaticResource QuietBrush}" />
+                <Run Name="RhythmHint" Foreground="{StaticResource QuietBrush}" />
+              </TextBlock>
+            </DockPanel>
           </StackPanel>
         </DockPanel>
-        <UniformGrid Rows="1" Margin="0,8,0,8">
+        <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="14,8" Margin="0,8,0,0">
+          <UniformGrid Name="LanePanel" Rows="1" />
+        </Border>
+        <UniformGrid Rows="1" Margin="0,8,0,10">
           <StackPanel>
-            <TextBlock Name="PerfectCount" Text="0" FontSize="15" FontWeight="SemiBold" />
-            <TextBlock Text="PERFECT" FontSize="11" Foreground="{StaticResource PerfectBrush}" />
+            <TextBlock Name="PerfectCount" Text="0" FontSize="18" FontWeight="SemiBold" />
+            <TextBlock Text="PERFECT" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource PerfectBrush}" Margin="0,-2,0,0" />
           </StackPanel>
           <StackPanel>
-            <TextBlock Name="GreatCount" Text="0" FontSize="15" FontWeight="SemiBold" />
-            <TextBlock Text="GREAT" FontSize="11" Foreground="{StaticResource GreatBrush}" />
+            <TextBlock Name="GreatCount" Text="0" FontSize="18" FontWeight="SemiBold" />
+            <TextBlock Text="GREAT" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource GreatBrush}" Margin="0,-2,0,0" />
           </StackPanel>
           <StackPanel>
-            <TextBlock Name="GoodCount" Text="0" FontSize="15" FontWeight="SemiBold" />
-            <TextBlock Text="GOOD" FontSize="11" Foreground="{StaticResource GoodBrush}" />
+            <TextBlock Name="GoodCount" Text="0" FontSize="18" FontWeight="SemiBold" />
+            <TextBlock Text="GOOD" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource GoodBrush}" Margin="0,-2,0,0" />
           </StackPanel>
           <StackPanel>
-            <TextBlock Name="MissCount" Text="0" FontSize="15" FontWeight="SemiBold" />
-            <TextBlock Text="MISS" FontSize="11" Foreground="{StaticResource MissBrush}" />
+            <TextBlock Name="MissCount" Text="0" FontSize="18" FontWeight="SemiBold" />
+            <TextBlock Text="MISS" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MissBrush}" Margin="0,-2,0,0" />
           </StackPanel>
         </UniformGrid>
-        <Button Name="RhythmStart" Style="{StaticResource Flat}" Content="Start (F1)" Background="#2F6FED" Height="34" Margin="0" Click="RhythmStart_Click" />
+        <Button Name="RhythmStart" Style="{StaticResource Start}" Click="RhythmStart_Click" />
+        <TextBlock Name="RhythmMessage" Margin="0,8,0,0" FontWeight="Medium" Foreground="{StaticResource WarmUpBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
         <StackPanel Name="RhythmControls" IsEnabled="False">
-          <DockPanel Margin="0,12,0,4">
-            <TextBlock Name="PlanText" DockPanel.Dock="Right" Foreground="#A9ABB5" />
-            <TextBlock Text="How it plays" />
-          </DockPanel>
-          <UniformGrid Rows="1" Margin="0,0,-4,6">
-            <ToggleButton Name="StylePerfect" Style="{StaticResource Flat}" Content="Perfect" Click="Style_Click" />
-            <ToggleButton Name="StyleHold" Style="{StaticResource Flat}" Content="Hold accuracy" Click="Style_Click" />
-            <ToggleButton Name="StyleCustom" Style="{StaticResource Flat}" Content="Custom" Click="Style_Click" />
-          </UniformGrid>
-          <TextBlock Name="PerfectText" Text="Hits every note as well as it can." Foreground="#C3C5CE" Margin="0,0,0,6" />
-          <DockPanel Name="AccuracyRow" Margin="0,0,0,2">
-            <TextBlock Name="AccuracyName" Text="Accuracy" Width="88" VerticalAlignment="Center" />
-            <TextBlock Name="AccuracyValue" DockPanel.Dock="Right" Width="48" TextAlignment="Right" VerticalAlignment="Center" />
-            <Slider Name="AccuracySlider" Style="{StaticResource Level}" Minimum="50" Maximum="100" AutomationProperties.Name="Accuracy" ValueChanged="Mistake_Changed" />
-          </DockPanel>
-          <DockPanel Name="GreatRow" Margin="0,0,0,2">
-            <TextBlock Name="GreatName" Text="GREAT" Width="88" VerticalAlignment="Center" />
-            <TextBlock Name="GreatValue" DockPanel.Dock="Right" Width="48" TextAlignment="Right" VerticalAlignment="Center" />
-            <Slider Name="GreatSlider" Style="{StaticResource Level}" Minimum="0" Maximum="100" AutomationProperties.Name="GREAT" ValueChanged="Mistake_Changed" />
-          </DockPanel>
-          <DockPanel Name="GoodRow" Margin="0,0,0,2">
-            <TextBlock Name="GoodName" Text="GOOD" Width="88" VerticalAlignment="Center" />
-            <TextBlock Name="GoodValue" DockPanel.Dock="Right" Width="48" TextAlignment="Right" VerticalAlignment="Center" />
-            <Slider Name="GoodSlider" Style="{StaticResource Level}" Minimum="0" Maximum="100" AutomationProperties.Name="GOOD" ValueChanged="Mistake_Changed" />
-          </DockPanel>
-          <DockPanel Name="MissRow" Margin="0,0,0,2">
-            <TextBlock Name="MissName" Text="MISS" Width="88" VerticalAlignment="Center" />
-            <TextBlock Name="MissValue" DockPanel.Dock="Right" Width="48" TextAlignment="Right" VerticalAlignment="Center" />
-            <Slider Name="MissSlider" Style="{StaticResource Level}" Minimum="0" Maximum="50" AutomationProperties.Name="MISS" ValueChanged="Mistake_Changed" />
-          </DockPanel>
-          <Grid Name="PlanBar" Height="5" Margin="0,4,0,10">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="0" />
-              <ColumnDefinition Width="0" />
-              <ColumnDefinition Width="0" />
-            </Grid.ColumnDefinitions>
-            <Border Background="{StaticResource PerfectBrush}" />
-            <Border Grid.Column="1" Background="{StaticResource GreatBrush}" />
-            <Border Grid.Column="2" Background="{StaticResource GoodBrush}" />
-            <Border Grid.Column="3" Background="{StaticResource MissBrush}" />
-          </Grid>
-          <CheckBox Name="AutoTiming" Style="{StaticResource RhythmOption}" Tag="auto_timing" Content="Automatic timing (learns from your hits)" />
-          <DockPanel Name="OffsetRow" Margin="0,0,0,2">
-            <TextBlock Name="OffsetName" Text="Offset" Width="88" VerticalAlignment="Center" />
-            <TextBlock Name="OffsetValue" DockPanel.Dock="Right" Width="48" TextAlignment="Right" VerticalAlignment="Center" />
-            <Slider Name="OffsetSlider" Style="{StaticResource Level}" Minimum="-70" Maximum="50" AutomationProperties.Name="Offset" ValueChanged="Offset_Changed" />
-          </DockPanel>
-          <CheckBox Name="StarPower" Style="{StaticResource RhythmOption}" Tag="star_power" Content="Star Power (Space)" />
-          <CheckBox Name="Vibrato" Style="{StaticResource RhythmOption}" Tag="vibrato" Content="Vibrato on long guitar notes (Ctrl)" />
-          <CheckBox Name="ShowMarks" Style="{StaticResource RhythmOption}" Tag="show_overlay" Content="Marks over the game (F5)" />
-          <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-            <Button Name="RecordButton" Style="{StaticResource Flat}" Content="Record (F7)" ToolTip="Saves pictures and timing of a song, to look into a problem" Click="Record_Click" />
-            <Button Style="{StaticResource Flat}" Content="Open files" ToolTip="Recordings, the last song and the settings file" Click="RhythmFiles_Click" />
-            <ToggleButton Name="RhythmLogButton" Style="{StaticResource Flat}" Content="Log" Click="RhythmLog_Click" />
+          <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Margin="0,8,0,10">
+            <StackPanel Orientation="Horizontal">
+              <ToggleButton Name="StyleTab" Style="{StaticResource Tab}" Content="Play style" Click="Tab_Click" />
+              <ToggleButton Name="TimingTab" Style="{StaticResource Tab}" Content="Timing" Click="Tab_Click" />
+              <ToggleButton Name="RecordTab" Style="{StaticResource Tab}" Content="Record" Click="Tab_Click" />
+            </StackPanel>
+          </Border>
+          <StackPanel Name="StylePanel">
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="2">
+              <UniformGrid Rows="1">
+                <ToggleButton Name="StylePerfect" Style="{StaticResource Segment}" Content="Perfect" Click="Style_Click" />
+                <ToggleButton Name="StyleHold" Style="{StaticResource Segment}" Content="Hold accuracy" Click="Style_Click" />
+                <ToggleButton Name="StyleCustom" Style="{StaticResource Segment}" Content="Custom" Click="Style_Click" />
+              </UniformGrid>
+            </Border>
+            <TextBlock Name="StyleText" Foreground="{StaticResource QuietBrush}" TextWrapping="Wrap" Margin="0,8,0,4" />
+            <DockPanel Name="AccuracyRow" Margin="0,2">
+              <TextBlock Name="AccuracyName" Text="Accuracy" Width="98" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}" />
+              <TextBlock Name="AccuracyValue" DockPanel.Dock="Right" Width="56" TextAlignment="Right" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <Slider Name="AccuracySlider" Style="{StaticResource Level}" Minimum="50" Maximum="100" AutomationProperties.Name="Accuracy" ValueChanged="Mistake_Changed" />
+            </DockPanel>
+            <DockPanel Name="GreatRow" Margin="0,2">
+              <TextBlock Name="GreatName" Text="GREAT" Width="98" VerticalAlignment="Center" Foreground="{StaticResource GreatBrush}" />
+              <TextBlock Name="GreatValue" DockPanel.Dock="Right" Width="56" TextAlignment="Right" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <Slider Name="GreatSlider" Style="{StaticResource Level}" Minimum="0" Maximum="100" AutomationProperties.Name="GREAT" ValueChanged="Mistake_Changed" />
+            </DockPanel>
+            <DockPanel Name="GoodRow" Margin="0,2">
+              <TextBlock Name="GoodName" Text="GOOD" Width="98" VerticalAlignment="Center" Foreground="{StaticResource GoodBrush}" />
+              <TextBlock Name="GoodValue" DockPanel.Dock="Right" Width="56" TextAlignment="Right" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <Slider Name="GoodSlider" Style="{StaticResource Level}" Minimum="0" Maximum="100" AutomationProperties.Name="GOOD" ValueChanged="Mistake_Changed" />
+            </DockPanel>
+            <DockPanel Name="MissRow" Margin="0,2">
+              <TextBlock Name="MissName" Text="MISS" Width="98" VerticalAlignment="Center" Foreground="{StaticResource MissBrush}" />
+              <TextBlock Name="MissValue" DockPanel.Dock="Right" Width="56" TextAlignment="Right" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <Slider Name="MissSlider" Style="{StaticResource Level}" Minimum="0" Maximum="50" AutomationProperties.Name="MISS" ValueChanged="Mistake_Changed" />
+            </DockPanel>
+            <Grid Name="PlanBar" Height="6" Margin="0,6,0,6">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="0" />
+                <ColumnDefinition Width="0" />
+                <ColumnDefinition Width="0" />
+              </Grid.ColumnDefinitions>
+              <Border Background="{StaticResource PerfectBrush}" />
+              <Border Grid.Column="1" Background="{StaticResource GreatBrush}" />
+              <Border Grid.Column="2" Background="{StaticResource GoodBrush}" />
+              <Border Grid.Column="3" Background="{StaticResource MissBrush}" />
+            </Grid>
+            <TextBlock Name="PlanText" FontWeight="SemiBold" />
+          </StackPanel>
+          <StackPanel Name="TimingPanel">
+            <CheckBox Name="AutoTiming" Style="{StaticResource Switch}" Tag="auto_timing" AutomationProperties.Name="Learn the timing from my hits" Click="RhythmOption_Click">
+              <DockPanel>
+                <TextBlock Text="Learn the timing from my hits" VerticalAlignment="Center" />
+              </DockPanel>
+            </CheckBox>
+            <DockPanel Name="OffsetRow" Margin="0,2">
+              <TextBlock Name="OffsetName" Text="Offset" Width="98" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}" />
+              <TextBlock Name="OffsetValue" DockPanel.Dock="Right" Width="56" TextAlignment="Right" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <Slider Name="OffsetSlider" Style="{StaticResource Level}" Minimum="-70" Maximum="50" AutomationProperties.Name="Offset" ValueChanged="Offset_Changed" />
+            </DockPanel>
+            <CheckBox Name="StarPower" Style="{StaticResource Switch}" Tag="star_power" AutomationProperties.Name="Star Power" Click="RhythmOption_Click">
+              <DockPanel>
+                <ContentControl DockPanel.Dock="Right" Margin="0,0,10,0" Style="{StaticResource Cap}" Content="Space" />
+                <TextBlock Text="Star Power" VerticalAlignment="Center" />
+              </DockPanel>
+            </CheckBox>
+            <CheckBox Name="Vibrato" Style="{StaticResource Switch}" Tag="vibrato" AutomationProperties.Name="Vibrato on long guitar notes" Click="RhythmOption_Click">
+              <DockPanel>
+                <ContentControl DockPanel.Dock="Right" Margin="0,0,10,0" Style="{StaticResource Cap}" Content="Ctrl" />
+                <TextBlock Text="Vibrato on long guitar notes" VerticalAlignment="Center" />
+              </DockPanel>
+            </CheckBox>
+            <CheckBox Name="ShowMarks" Style="{StaticResource Switch}" Tag="show_overlay" AutomationProperties.Name="Marks over the game" Click="RhythmOption_Click">
+              <DockPanel>
+                <ContentControl DockPanel.Dock="Right" Margin="0,0,10,0" Style="{StaticResource Cap}" Content="F5" />
+                <TextBlock Text="Marks over the game" VerticalAlignment="Center" />
+              </DockPanel>
+            </CheckBox>
+          </StackPanel>
+          <StackPanel Name="RecordPanel">
+            <TextBlock Text="Saves pictures and timing of a song, to look into a problem. The last song is always kept." Foreground="{StaticResource QuietBrush}" TextWrapping="Wrap" Margin="0,0,0,8" />
+            <StackPanel Orientation="Horizontal">
+              <Button Name="RecordButton" Style="{StaticResource Flat}" Margin="0,0,6,0" Click="Record_Click">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Name="RecordText" Text="Record" VerticalAlignment="Center" />
+                  <ContentControl Margin="8,0,0,0" Style="{StaticResource Cap}" Content="F7" />
+                </StackPanel>
+              </Button>
+              <Button Style="{StaticResource Flat}" Content="Open files" ToolTip="Recordings, the last song and the settings file" Click="RhythmFiles_Click" />
+            </StackPanel>
           </StackPanel>
         </StackPanel>
-        <ScrollViewer Name="RhythmLogPanel" Height="140" Margin="0,8,0,0" Visibility="Collapsed" Focusable="False" VerticalScrollBarVisibility="Auto">
-          <ItemsControl Name="RhythmLogItems" Focusable="False" Margin="0,0,14,0">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate>
-                <TextBlock TextWrapping="Wrap" Margin="0,0,0,4" Text="{Binding Mode=OneWay}" />
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-        </ScrollViewer>
-        <TextBlock Name="RhythmMessage" Margin="0,8,0,0" Foreground="{StaticResource WarmUpBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
       </StackPanel>
     </StackPanel>
   </Border>

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace B3RHub.Core;
 
@@ -19,6 +20,8 @@ public static class KeyMap
 
 	private static readonly Dictionary<int, KeyStroke> Map = Create();
 
+	private static readonly Dictionary<KeyStroke, int> Pitches = Map.ToDictionary(pair => pair.Value, pair => pair.Key);
+
 	private static readonly string[] NoteNames = new string[12]
 	{
 		"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A",
@@ -32,6 +35,17 @@ public static class KeyMap
 			return null;
 		}
 		return value;
+	}
+
+	/// <summary>The note that a key plays, or null.</summary>
+	public static int? PitchOf(KeyStroke key)
+	{
+		return Pitches.TryGetValue(key, out int pitch) ? pitch : null;
+	}
+
+	public static bool IsBlack(int pitch)
+	{
+		return (pitch % 12) is 1 or 3 or 6 or 8 or 10;
 	}
 
 	public static string NoteName(int pitch)

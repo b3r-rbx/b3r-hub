@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Markup;
@@ -63,6 +64,12 @@ public partial class OverlayWindow : Window
 
 	private string _songTitle = "";
 
+	private bool _settingsOpen;
+
+	private Border[] _lanes = Array.Empty<Border>();
+
+	private readonly (ToggleButton Tab, FrameworkElement Panel)[][] _tabs;
+
 	public bool IsDragging { get; private set; }
 
 	private (ToggleButton Button, HumanFeel Feel, bool WarmUp, bool Fumble, bool Practice)[] Characters => new (ToggleButton, HumanFeel, bool, bool, bool)[4]
@@ -74,78 +81,6 @@ public partial class OverlayWindow : Window
 	};
 
 	public event Action? Moved;
-
-	internal void ShowBlade(bool on, bool robloxInFront)
-	{
-		TextBlock bladeTitle = BladeTitle;
-		string text;
-		if (on)
-		{
-			text = (robloxInFront ? "On" : "Waiting");
-		}
-		else
-		{
-			text = "Off";
-		}
-		bladeTitle.Text = text;
-		TextBlock bladeTitle2 = BladeTitle;
-		string resourceKey;
-		if (on)
-		{
-			resourceKey = (robloxInFront ? "PlayingBrush" : "WarmUpBrush");
-		}
-		else
-		{
-			resourceKey = "TextBrush";
-		}
-		bladeTitle2.Foreground = (Brush)FindResource(resourceKey);
-		TextBlock bladeHint = BladeHint;
-		string text2;
-		if (on)
-		{
-			text2 = (robloxInFront ? "Pause it before you use menus or the chat" : "Click Roblox to carry on");
-		}
-		else
-		{
-			text2 = "Press Start or F1";
-		}
-		bladeHint.Text = text2;
-		BladeStart.Content = (on ? "Stop (F1)" : "Start (F1)");
-		if (_main.Page == AppPage.Blade)
-		{
-			CompactPlay.Content = (on ? "\ue769" : "\ue768");
-			CompactTime.Text = BladeTitle.Text;
-		}
-	}
-
-	internal void ShowBladeKeys(BladeConfig config)
-	{
-		BladeCurveKey.Text = KeyText(config.Hotkeys.Curve);
-		BladeFastKey.Text = KeyText(config.Hotkeys.FastCurve);
-		BladeClashKey.Text = KeyText(config.Hotkeys.ClashHold);
-		BladePauseKey.Text = KeyText(config.Hotkeys.PauseToggle);
-		BladeParryKey.Text = KeyText(config.ParryKey);
-	}
-
-	internal void ShowBladeMessage(string text)
-	{
-		BladeMessage.Text = text;
-		BladeMessage.Visibility = VisibleIf(text.Length > 0);
-	}
-
-	private static string KeyText(string key)
-	{
-		string text = key.Trim().ToUpperInvariant();
-		return text switch
-		{
-			"LMB" => "Left click", 
-			"RMB" => "Right click", 
-			"MBUTTON" => "Middle click", 
-			"XBUTTON1" => "Mouse 4", 
-			"XBUTTON2" => "Mouse 5", 
-			_ => text, 
-		};
-	}
 
 	private void BladeStart_Click(object sender, RoutedEventArgs e)
 	{
@@ -160,39 +95,65 @@ public partial class OverlayWindow : Window
 	private void Mode_Click(object sender, RoutedEventArgs e)
 	{
 		EndTyping();
-		_main.SetPage((sender == RhythmMode) ? AppPage.Rhythm : ((sender == BladeMode) ? AppPage.Blade : AppPage.Piano));
+		_settingsOpen = false;
+		_main.SetPage((sender == RhythmMode || sender == RhythmSmall) ? AppPage.Rhythm : ((sender == BladeMode || sender == BladeSmall) ? AppPage.Blade : AppPage.Piano));
 		ShowLayout();
 	}
 
 	internal void ShowLayout()
 	{
-		bool flag = _main.Page == AppPage.Piano;
-		bool flag2 = _main.Page == AppPage.Rhythm;
-		bool flag3 = _main.Page == AppPage.Blade;
+		AppPage page = _main.Page;
 		bool compact = _main.Compact;
-		PianoMode.IsChecked = flag;
-		RhythmMode.IsChecked = flag2;
-		BladeMode.IsChecked = flag3;
-		ModeBar.Visibility = VisibleIf(!compact);
-		PianoView.Visibility = VisibleIf(flag);
+		bool settings = _settingsOpen && !compact;
+		PianoMode.IsChecked = page == AppPage.Piano && !settings;
+		RhythmMode.IsChecked = page == AppPage.Rhythm && !settings;
+		BladeMode.IsChecked = page == AppPage.Blade && !settings;
+		SettingsButton.IsChecked = settings;
+		PianoSmall.IsChecked = page == AppPage.Piano;
+		RhythmSmall.IsChecked = page == AppPage.Rhythm;
+		BladeSmall.IsChecked = page == AppPage.Blade;
+		FullHeader.Visibility = VisibleIf(!compact);
+		CompactHeader.Visibility = VisibleIf(compact);
+		CompactNext.Visibility = VisibleIf(page == AppPage.Piano);
+		SettingsView.Visibility = VisibleIf(settings);
+		PianoView.Visibility = VisibleIf(page == AppPage.Piano && !settings);
+		PianoHead.Visibility = VisibleIf(!compact);
 		Details.Visibility = VisibleIf(!compact);
-		RhythmView.Visibility = VisibleIf(flag2 && !compact);
-		BladeView.Visibility = VisibleIf(flag3 && !compact);
-		CompactTime.Visibility = VisibleIf(compact);
-		CompactPlay.Visibility = VisibleIf(compact);
-		CompactButton.Content = (compact ? "\ue70d" : "\ue70e");
-		CompactButton.ToolTip = (compact ? "Show everything" : "Compact view");
-		TextBlock titleText = TitleText;
-		string text;
-		if (flag2)
+		RhythmView.Visibility = VisibleIf(page == AppPage.Rhythm && !settings && !compact);
+		BladeView.Visibility = VisibleIf(page == AppPage.Blade && !settings && !compact);
+		CompactTitle.Text = page switch
 		{
-			text = "Rhythm";
-		}
-		else
+			AppPage.Rhythm => "Rhythm",
+			AppPage.Blade => "Blade Ball",
+			_ => _songTitle
+		};
+		ShowCompact();
+	}
+
+	/// <summary>The second line and the button of the compact view. They repeat what the open page says.</summary>
+	private void ShowCompact()
+	{
+		(Run state, Button start, string number) = _main.Page switch
 		{
-			text = (flag3 ? "Blade Ball" : _songTitle);
-		}
-		titleText.Text = text;
+			AppPage.Rhythm => (RhythmState, RhythmStart, RhythmAccuracy.Text),
+			AppPage.Blade => (BladeState, BladeStart, ""),
+			_ => (PianoState, PlayButton, TimeText.Text)
+		};
+		CompactLine.Text = (number.Length > 0) ? (state.Text + " · " + number) : state.Text;
+		CompactLine.Foreground = state.Foreground;
+		CompactPlay.Tag = start.Tag;
+	}
+
+	private void ShowState(Run state, Shape dot, string text, string brush)
+	{
+		state.Text = text;
+		state.Foreground = dot.Fill = (Brush)FindResource(brush);
+	}
+
+	private static void ShowStart(Button button, string text, string sign)
+	{
+		button.Content = text;
+		button.Tag = sign;
 	}
 
 	private void CompactPlay_Click(object sender, RoutedEventArgs e)
@@ -214,21 +175,10 @@ public partial class OverlayWindow : Window
 	internal void ShowRhythm(RhythmStatus status)
 	{
 		RhythmControls.IsEnabled = true;
-		RhythmTitle.Text = status.Title;
-		TextBlock rhythmTitle = RhythmTitle;
-		string mood = status.Mood;
-		string resourceKey;
-		if (mood == "good")
-		{
-			resourceKey = "PlayingBrush";
-		}
-		else
-		{
-			resourceKey = ((!(mood == "wait")) ? "TextBrush" : "WarmUpBrush");
-		}
-		rhythmTitle.Foreground = (Brush)FindResource(resourceKey);
-		RhythmHint.Text = status.Hint;
-		RhythmBoard.Text = status.Board;
+		bool waiting = status.Mood == "wait";
+		ShowState(RhythmState, RhythmDot, status.Title, (status.Mood == "good") ? "PlayingBrush" : (waiting ? "WarmUpBrush" : "QuietBrush"));
+		RhythmHint.Text = (status.Board.Length > 0) ? (status.Hint + "  ·  " + status.Board) : status.Hint;
+		SetLanes(status.Marks.Lanes.Length);
 		TextBlock rhythmAccuracy = RhythmAccuracy;
 		double? accuracy = status.Accuracy;
 		string text;
@@ -247,15 +197,14 @@ public partial class OverlayWindow : Window
 		GreatCount.Text = status.Hits.Great.ToString();
 		GoodCount.Text = status.Hits.Good.ToString();
 		MissCount.Text = status.Hits.Miss.ToString();
-		RhythmStart.Content = (status.Running ? "Stop (F1)" : "Start (F1)");
-		RecordButton.Content = (status.Recording ? "Stop recording (F7)" : "Record (F7)");
+		ShowStart(RhythmStart, status.Running ? "Stop" : "Start", status.Running ? (waiting ? "wait" : "stop") : "play");
+		RecordText.Text = (status.Recording ? "Stop recording" : "Record");
 		if (_main.RhythmMode)
 		{
-			CompactPlay.Content = (status.Running ? "\ue769" : "\ue768");
-			CompactTime.Text = ((status.Running && RhythmAccuracy.Text.Length > 0) ? (status.Title + " " + RhythmAccuracy.Text) : status.Title);
+			ShowCompact();
 		}
 		RhythmPlan plan = status.Plan;
-		PlanText.Text = $"about {plan.Accuracy:0}% accuracy";
+		PlanText.Text = $"About {plan.Accuracy:0}% accuracy";
 		double[] array = new double[4]
 		{
 			Math.Max(0.0, 100.0 - plan.Great - plan.Good - plan.Miss),
@@ -295,14 +244,13 @@ public partial class OverlayWindow : Window
 	internal void ShowRhythmStopped(string problem)
 	{
 		RhythmControls.IsEnabled = false;
-		RhythmTitle.Text = "Not running";
-		RhythmTitle.Foreground = (Brush)FindResource("TextBrush");
+		ShowState(RhythmState, RhythmDot, "Not running", "QuietBrush");
 		RhythmHint.Text = "Press Start to try again";
-		RhythmStart.Content = "Start (F1)";
+		ShowStart(RhythmStart, "Start", "play");
+		ShowHeld(Array.Empty<bool>());
 		if (_main.RhythmMode)
 		{
-			CompactPlay.Content = "\ue768";
-			CompactTime.Text = RhythmTitle.Text;
+			ShowCompact();
 		}
 		ShowRhythmMessage(problem);
 	}
@@ -348,7 +296,12 @@ public partial class OverlayWindow : Window
 		StylePerfect.IsChecked = _style == PlayStyle.Perfect;
 		StyleHold.IsChecked = _style == PlayStyle.Hold;
 		StyleCustom.IsChecked = _style == PlayStyle.Custom;
-		PerfectText.Visibility = VisibleIf(_style == PlayStyle.Perfect);
+		StyleText.Text = _style switch
+		{
+			PlayStyle.Hold => "Stays near the accuracy you choose.",
+			PlayStyle.Custom => "Mixes in the shares you set.",
+			_ => "Hits every note as well as it can."
+		};
 		AccuracyRow.Visibility = VisibleIf(_style == PlayStyle.Hold);
 		GreatRow.Visibility = VisibleIf(_style != PlayStyle.Perfect);
 		GoodRow.Visibility = GreatRow.Visibility;
@@ -447,17 +400,11 @@ public partial class OverlayWindow : Window
 		_main.OpenRhythmFiles();
 	}
 
-	private void RhythmLog_Click(object sender, RoutedEventArgs e)
-	{
-		RhythmLogPanel.Visibility = VisibleIf(RhythmLogButton.IsChecked == true);
-	}
-
 	public OverlayWindow(MainWindow main, double? left, double? top)
 	{
 		InitializeComponent();
 		_main = main;
 		MoveInsideScreen(left ?? 24.0, top ?? 80.0);
-		Link(Use88, main.Use88);
 		Link(FoldNotes, main.FoldNotes);
 		Link(UsePedal, main.UsePedal);
 		Link(SkipDrums, main.SkipDrums);
@@ -468,9 +415,25 @@ public partial class OverlayWindow : Window
 		Link(SpeedText, main.SpeedText);
 		Link(TransposeText, main.TransposeText);
 		Link(RangeText, main.RangeText);
+		main.Use88.Checked += (object _, RoutedEventArgs _) => ShowSize();
+		main.Use88.Unchecked += (object _, RoutedEventArgs _) => ShowSize();
+		ShowSize();
 		LogItems.ItemsSource = main.LogLines;
-		RhythmLogItems.ItemsSource = main.LogLines;
-		OpenTab(SongsTab);
+		VersionText.Text = $"b3r Hub {Updater.Current}";
+		OpacitySlider.Value = main.PanelOpacity;
+		ShowOpacity();
+		_tabs = new[]
+		{
+			new[] { (SongsTab, (FrameworkElement)SongsPanel), (TracksTab, TracksPanel), (FeelTab, FeelPanel), (TuningTab, TuningPanel) },
+			new[] { (StyleTab, (FrameworkElement)StylePanel), (TimingTab, TimingPanel), (RecordTab, RecordPanel) },
+			new[] { (MovesTab, (FrameworkElement)MovesPanel), (ButtonsTab, ButtonsPanel) }
+		};
+		foreach ((ToggleButton, FrameworkElement)[] group in _tabs)
+		{
+			OpenTab(group, group[0].Item1);
+		}
+		SetLanes(5);
+		ShowMove(MoveCurve);
 		ShowAct();
 		ShowLayout();
 		Deactivated += (object? _, EventArgs _) =>
@@ -479,7 +442,7 @@ public partial class OverlayWindow : Window
 		};
 	}
 
-	private static void Link(CheckBox mine, CheckBox source)
+	private static void Link(ToggleButton mine, CheckBox source)
 	{
 		mine.SetBinding(ToggleButton.IsCheckedProperty, new Binding("IsChecked")
 		{
@@ -505,31 +468,49 @@ public partial class OverlayWindow : Window
 		{
 			SearchBox.Text = search;
 		}
-		EmptyPanel.Visibility = ((!noLibrary) ? Visibility.Collapsed : Visibility.Visible);
+		EmptyPanel.Visibility = VisibleIf(noLibrary);
+		NoMatch.Visibility = VisibleIf(!noLibrary && songs.Count == 0);
 	}
 
 	public void ShowSong(string title, IReadOnlyList<SongPart>? parts)
 	{
 		_songTitle = title;
+		TitleText.Text = title;
 		if (_main.Page == AppPage.Piano)
 		{
-			TitleText.Text = title;
+			CompactTitle.Text = title;
 		}
+		NoTracks.Visibility = VisibleIf(parts == null);
 		TrackList.ItemsSource = parts;
 	}
 
-	public void ShowProgress(string time, double fraction, bool playing, string status)
+	public void ShowProgress(string time, string length, double fraction, bool playing, bool started, string status)
 	{
 		TimeText.Text = time;
+		LengthText.Text = (_plan == null) ? "" : ("of " + length);
 		_fraction = Math.Clamp(fraction, 0.0, 1.0);
 		ShowPlayed();
-		PlayButton.Content = (playing ? "\ue769" : "\ue768");
+		ShowState(PianoState, PianoDot, playing ? "Playing" : (started ? "Paused" : "Ready"), playing ? "PlayingBrush" : "QuietBrush");
+		// The status often starts with the word that is shown already.
+		string hint = status;
+		foreach (string word in new[] { PianoState.Text + ". ", PianoState.Text + "." })
+		{
+			if (hint.StartsWith(word, StringComparison.Ordinal))
+			{
+				hint = hint.Substring(word.Length);
+			}
+		}
+		PianoHint.Text = hint;
+		ShowStart(PlayButton, playing ? "Pause" : "Play", playing ? "pause" : "play");
 		if (_main.Page == AppPage.Piano)
 		{
-			CompactTime.Text = time;
-			CompactPlay.Content = PlayButton.Content;
+			ShowCompact();
 		}
-		StatusText.Text = status;
+	}
+
+	internal void ShowKeys(HashSet<int> held, bool use88)
+	{
+		PianoKeys.Show(held, use88);
 	}
 
 	public void ShowPlan(Performance plan)
@@ -575,7 +556,9 @@ public partial class OverlayWindow : Window
 			Rectangle rectangle = new Rectangle
 			{
 				Width = 3.0,
-				Height = 13.0,
+				Height = 14.0,
+				RadiusX = 1.0,
+				RadiusY = 1.0,
 				Fill = (Brush)FindResource("FumbleBrush")
 			};
 			Canvas.SetLeft(rectangle, stumbleTime / _plan.Duration * SeekBar.ActualWidth - 1.5);
@@ -587,6 +570,7 @@ public partial class OverlayWindow : Window
 	private void ShowPlayed()
 	{
 		PartsPlayed.Clip = new RectangleGeometry(new Rect(0.0, 0.0, _fraction * SeekBar.ActualWidth, PartsPlayed.Height));
+		SeekHead.Margin = new Thickness(_fraction * Math.Max(0.0, SeekBar.ActualWidth - SeekHead.Width), 0.0, 0.0, 0.0);
 	}
 
 	private void SeekBar_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -750,26 +734,119 @@ public partial class OverlayWindow : Window
 
 	private void Tab_Click(object sender, RoutedEventArgs e)
 	{
-		ToggleButton toggleButton = (ToggleButton)sender;
-		OpenTab((toggleButton.IsChecked == true) ? toggleButton : null);
+		ToggleButton tab = (ToggleButton)sender;
+		EndTyping();
+		OpenTab(_tabs.First(group => group.Any(pair => pair.Tab == tab)), (tab.IsChecked == true) ? tab : null);
 	}
 
-	private void OpenTab(ToggleButton? open)
+	/// <summary>Opens one tab of a page. Without one, all are folded away.</summary>
+	private static void OpenTab((ToggleButton Tab, FrameworkElement Panel)[] group, ToggleButton? open)
 	{
-		(ToggleButton, FrameworkElement)[] array = new (ToggleButton, FrameworkElement)[4]
+		foreach ((ToggleButton tab, FrameworkElement panel) in group)
 		{
-			(SongsTab, SongsPanel),
-			(TracksTab, TracksPanel),
-			(SettingsTab, SettingsPanel),
-			(LogTab, LogPanel)
-		};
-		for (int i = 0; i < array.Length; i++)
+			tab.IsChecked = tab == open;
+			panel.Visibility = VisibleIf(tab == open);
+		}
+	}
+
+	private void Settings_Click(object sender, RoutedEventArgs e)
+	{
+		EndTyping();
+		_settingsOpen = !_settingsOpen;
+		ShowLog(false);
+		ShowLayout();
+	}
+
+	private void SettingsBack_Click(object sender, RoutedEventArgs e)
+	{
+		if (LogPanel.IsVisible)
 		{
-			(ToggleButton, FrameworkElement) tuple = array[i];
-			ToggleButton item = tuple.Item1;
-			FrameworkElement item2 = tuple.Item2;
-			item.IsChecked = item == open;
-			item2.Visibility = ((item != open) ? Visibility.Collapsed : Visibility.Visible);
+			ShowLog(false);
+			return;
+		}
+		_settingsOpen = false;
+		ShowLayout();
+	}
+
+	private void OpenLog_Click(object sender, RoutedEventArgs e)
+	{
+		ShowLog(true);
+	}
+
+	private void ShowLog(bool open)
+	{
+		SettingsTitle.Text = open ? "Log" : "Settings";
+		LogPanel.Visibility = VisibleIf(open);
+		SettingsMain.Visibility = VisibleIf(!open);
+	}
+
+	private void Opacity_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)
+	{
+		if (IsInitialized)
+		{
+			_main.PanelOpacity = OpacitySlider.Value;
+			ShowOpacity();
+		}
+	}
+
+	private void ShowOpacity()
+	{
+		OpacityValue.Text = $"{OpacitySlider.Value:0}%";
+		Panel.Background = new SolidColorBrush(Color.FromArgb((byte)Math.Round(OpacitySlider.Value * 2.55), 0x16, 0x18, 0x1D));
+	}
+
+	private void Size_Click(object sender, RoutedEventArgs e)
+	{
+		_main.Use88.IsChecked = sender == Keys88;
+		ShowSize();
+		_main.OptionsChanged();
+	}
+
+	private void ShowSize()
+	{
+		Keys88.IsChecked = _main.Use88.IsChecked == true;
+		Keys61.IsChecked = _main.Use88.IsChecked != true;
+	}
+
+	private void SetLanes(int count)
+	{
+		count = Math.Min(count, MarksWindow.Keys.Length);
+		if (count == 0 || count == _lanes.Length)
+		{
+			return;
+		}
+		LanePanel.Children.Clear();
+		_lanes = new Border[count];
+		for (int i = 0; i < count; i++)
+		{
+			_lanes[i] = new Border
+			{
+				Width = 38.0,
+				Height = 38.0,
+				CornerRadius = new CornerRadius(19.0),
+				BorderThickness = new Thickness(3.0),
+				BorderBrush = MarksWindow.LaneColors[i],
+				Child = new TextBlock
+				{
+					Text = MarksWindow.Keys[i],
+					FontWeight = FontWeights.SemiBold,
+					HorizontalAlignment = HorizontalAlignment.Center,
+					VerticalAlignment = VerticalAlignment.Center
+				}
+			};
+			LanePanel.Children.Add(_lanes[i]);
+		}
+		ShowHeld(Array.Empty<bool>());
+	}
+
+	/// <summary>Fills the lanes whose keys are down.</summary>
+	internal void ShowHeld(bool[] held)
+	{
+		for (int i = 0; i < _lanes.Length; i++)
+		{
+			bool down = i < held.Length && held[i];
+			_lanes[i].Background = down ? MarksWindow.LaneColors[i] : null;
+			((TextBlock)_lanes[i].Child).Foreground = (Brush)FindResource(down ? "InkBrush" : "TextBrush");
 		}
 	}
 
@@ -791,6 +868,16 @@ public partial class OverlayWindow : Window
 	private void Next_Click(object sender, RoutedEventArgs e)
 	{
 		_main.ChangeSong(1);
+	}
+
+	private void Back_Click(object sender, RoutedEventArgs e)
+	{
+		_main.Skip(-10.0);
+	}
+
+	private void Forward_Click(object sender, RoutedEventArgs e)
+	{
+		_main.Skip(10.0);
 	}
 
 	private void Hide_Click(object sender, RoutedEventArgs e)
@@ -845,7 +932,7 @@ public partial class OverlayWindow : Window
 	private void Character_Click(object sender, RoutedEventArgs e)
 	{
 		(ToggleButton, HumanFeel, bool, bool, bool) tuple = Characters.First(((ToggleButton Button, HumanFeel Feel, bool WarmUp, bool Fumble, bool Practice) x) => x.Button == sender);
-		_main.SetCharacter((string)tuple.Item1.Content, tuple.Item2, tuple.Item3, tuple.Item4, tuple.Item5);
+		_main.SetCharacter(tuple.Item1.Name.Substring(4), tuple.Item2, tuple.Item3, tuple.Item4, tuple.Item5);
 		ShowAct();
 	}
 
@@ -886,6 +973,13 @@ public partial class OverlayWindow : Window
 		HumanLight.IsChecked = human == HumanFeel.Light;
 		HumanNatural.IsChecked = human == HumanFeel.Natural;
 		HumanSloppy.IsChecked = human == HumanFeel.Sloppy;
+		HumanText.Text = human switch
+		{
+			HumanFeel.Light => "Small changes, no mistakes",
+			HumanFeel.Natural => "Looser, with a rare slip",
+			HumanFeel.Sloppy => "Clearly uneven, with mistakes",
+			_ => "Exactly as written"
+		};
 	}
 
 	private void Slower_Click(object sender, RoutedEventArgs e)

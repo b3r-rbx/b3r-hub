@@ -84,9 +84,9 @@ public sealed class MarksWindow : Window
 
 	private const double Below = 24.0;
 
-	private static readonly string[] Keys = new string[5] { "X", "C", "V", "B", "N" };
+	internal static readonly string[] Keys = new string[5] { "X", "C", "V", "B", "N" };
 
-	private static readonly Brush[] LaneColors = new string[5] { "#44EE55", "#FF4444", "#FFDD33", "#33BBFF", "#FF9933" }.Select(Solid).ToArray();
+	internal static readonly Brush[] LaneColors = new string[5] { "#44EE55", "#FF4444", "#FFDD33", "#33BBFF", "#FF9933" }.Select(Solid).ToArray();
 
 	private static readonly Brush Playing = Solid("#55FF88");
 

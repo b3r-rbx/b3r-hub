@@ -40,6 +40,7 @@
     <ApplicationDefinition Remove="@(ApplicationDefinition)" />
     <Page Remove="App/App.xaml" />
     <ApplicationDefinition Include="App/App.xaml" />
+    <Resource Include="App/Fonts/*.ttf" />
     <EmbeddedResource Include="BladeConfig.json" LogicalName="BladeConfig.json" />
     <EmbeddedResource Include="rhythm/dist/RhythmEngine.exe" LogicalName="RhythmEngine.exe" Condition="Exists('rhythm/dist/RhythmEngine.exe')" />
   </ItemGroup>

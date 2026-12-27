@@ -212,7 +212,7 @@ public sealed class BladeMacro : IDisposable
 
 	private static BladePreset Pick(BladeCurve curve, string last)
 	{
-		BladePreset[] array = curve.Presets;
+		BladePreset[] array = curve.Presets.Where((BladePreset p) => p.Enabled).ToArray();
 		if (curve.NoRepeat && array.Length > 1)
 		{
 			BladePreset[] array2 = array.Where((BladePreset p) => p.Name != last).ToArray();

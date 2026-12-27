@@ -1,10 +1,12 @@
-// Checks the updater and the move from KeyB3R, without the internet. Run with: dotnet run --project tests
+// Checks the updater, the move from KeyB3R and the settings that the overlay changes, without the internet. Run with: dotnet run --project tests
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Net.Http;
+using System.Linq;
 using System.Security.Cryptography;
+using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using B3RHub.Core;
@@ -97,6 +99,48 @@ await Test("moves the KeyB3R data once", () =>
 	Directory.CreateDirectory(from);
 	OldData.Move(from, to);
 	return Task.FromResult(File.ReadAllText(Path.Combine(to, "settings.json")) == "mine" && Directory.Exists(from));
+});
+
+string blade = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "BladeConfig.json"));
+await Test("turns a Blade Ball angle off and keeps the rest", () =>
+{
+	string text = BladeConfig.Edited(blade, s => BladeConfig.Part(s, "curve")["presets"]![1]!["enabled"] = false);
+	BladeConfig before = BladeConfig.Parse(blade), after = BladeConfig.Parse(text);
+	return Task.FromResult(before.Curve.Presets.All(p => p.Enabled) && !after.Curve.Presets[1].Enabled && after.Curve.Presets.Count(p => p.Enabled) == 4
+		&& after.FastCurve.Presets.SequenceEqual(before.FastCurve.Presets) && after.Clash == before.Clash && after.Hotkeys == before.Hotkeys);
+});
+await Test("refuses to turn every angle off", () => Throws<InvalidDataException>(() =>
+{
+	BladeConfig.Edited(blade, s =>
+	{
+		foreach (JsonNode? preset in BladeConfig.Part(s, "curve")["presets"]!.AsArray())
+		{
+			preset!["enabled"] = false;
+		}
+	});
+	return Task.CompletedTask;
+}));
+await Test("refuses a button that doesn't exist", () => Throws<InvalidDataException>(() =>
+{
+	BladeConfig.Edited(blade, s => BladeConfig.Part(s, "hotkeys")["curve"] = "XBUTTON9");
+	return Task.CompletedTask;
+}));
+await Test("changes settings that have comments and a missing part", () =>
+{
+	string text = BladeConfig.Edited("""{ /* mine */ "curve": {"presets": [{"name": "a"}]}, "fast_curve": {"presets": [{"name": "b"}],}, }""",
+		s => BladeConfig.Part(s, "clash")["interval_min_ms"] = 60);
+	return Task.FromResult(BladeConfig.Parse(text).Clash.IntervalMinMs == 60.0);
+});
+await Test("knows the note of every piano key", () =>
+	Task.FromResult(Enumerable.Range(21, 88).All(p => KeyMap.PitchOf(KeyMap.Get(p)!.Value) == p)));
+await Test("knows which keys are down", () =>
+{
+	KeyStroke c = KeyMap.Get(60)!.Value, e = KeyMap.Get(64)!.Value;
+	HeldKeys keys = new HeldKeys(new[]
+	{
+		new PlayEvent(1.0, EventKind.NoteOn, 1, c), new PlayEvent(1.5, EventKind.NoteOn, 2, e), new PlayEvent(2.0, EventKind.NoteOff, 1, c), new PlayEvent(3.0, EventKind.NoteOff, 2, e)
+	});
+	return Task.FromResult(keys.Between(0.0, 0.9).Count == 0 && keys.Between(1.6, 1.7).SetEquals(new[] { 60, 64 }) && keys.Between(2.1, 2.2).SetEquals(new[] { 64 }));
 });
 
 Console.WriteLine(failed == 0 ? "All tests passed" : $"{failed} failed");

@@ -6,6 +6,7 @@
     <AssemblyName>tests</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../Core/Updater.cs;../Core/OldData.cs" />
+    <Compile Include="../Core/Updater.cs;../Core/OldData.cs;../Core/Blade*.cs;../Core/Native.cs;../Core/TargetWindow.cs;../Core/KeyMap.cs;../Core/KeyStroke.cs;../Core/KeyModifier.cs;../Core/HeldKeys.cs;../Core/PlayEvent.cs;../Core/EventKind.cs" />
+    <Content Include="../BladeConfig.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
